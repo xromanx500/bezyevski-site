@@ -27,7 +27,7 @@ const MARK = path.join(DATA, 'last-backup.json');
      0  sent
      1  tried and failed - worth another go soon
      2  mail is not set up on this phone
-     3  nothing has changed since the last backup          */
+     3  (no longer used - a short note goes out instead)   */
 
 function readNotes() {
   try {
@@ -117,7 +117,7 @@ function sameAsLast(fp) {
 function buildMail(conf, zip, filename, body) {
   const b = 'b' + crypto.randomBytes(12).toString('hex');
   const enc = s => '=?UTF-8?B?' + Buffer.from(String(s)).toString('base64') + '?=';
-  return [
+  const head = [
     'From: ' + enc('גיבוי אתר שורשי המשפחה') + ' <' + conf.user + '>',
     'To: <' + conf.to + '>',
     'Subject: ' + enc(filename.replace(/\.zip$/, '')),
@@ -131,7 +131,11 @@ function buildMail(conf, zip, filename, body) {
     '',
     Buffer.from(body, 'utf8').toString('base64').replace(/(.{76})/g, '$1\r\n'),
     ''
-  ].join('\r\n') + '\r\n' +
+  ].join('\r\n') + '\r\n';
+
+  if (!zip) return head + '--' + b + '--\r\n';
+
+  return head +
     '--' + b + '\r\n' +
     'Content-Type: application/zip; name="' + enc(filename) + '"\r\n' +
     'Content-Transfer-Encoding: base64\r\n' +
@@ -152,12 +156,23 @@ async function run() {
   const files = listFiles(notes);
   const fp = fingerprint(notes, files);
 
+  const stamp = new Date().toISOString().slice(0, 10);
+
+  /* Nothing new: still write, so that silence means something is wrong rather
+     than nothing happened. A short note, with no archive attached. */
   if (!force && sameAsLast(fp)) {
-    console.log('backup: nothing has changed since the last one - not sending');
-    process.exit(3);
+    const body =
+      'הכל עובד. אין הודעות חדשות באתר bezyevski.com מאז הגיבוי הקודם.\r\n\r\n' +
+      'תאריך:   ' + stamp + '\r\n' +
+      'הודעות:  ' + notes.length + '\r\n' +
+      'קבצים:   ' + files.length + '\r\n\r\n' +
+      'לא צורף קובץ כי שום דבר לא השתנה - הגיבוי האחרון עם התוכן עדיין תקף.\r\n' +
+      'ההודעה הזו נשלחת אוטומטית כל יומיים. אם היא מפסיקה להגיע, משהו בשרת לא בסדר.\r\n';
+    await smtpSend(conf, buildMail(conf, null, 'bezyevski-' + stamp, body), conf.to);
+    console.log('backup: nothing new - sent the short note instead');
+    process.exit(0);
   }
 
-  const stamp = new Date().toISOString().slice(0, 10);
   const base = notesEntries(notes);
   const totalFiles = fp.bytes;
   const withFiles = totalFiles <= MAX_FILES_BYTES;
