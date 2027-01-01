@@ -12,6 +12,11 @@ const { zipStore } = require('./zipper');
 const ROOT    = __dirname;
 const PUBLIC  = path.join(ROOT, 'public');
 const DATA    = path.join(ROOT, 'data');
+// Read once, at startup, so it reflects the code this process is actually running.
+const BUILD   = (() => {
+  try { return fs.readFileSync(path.join(ROOT, 'data', 'version.txt'), 'utf8').trim() || 'unknown'; }
+  catch { return 'unknown'; }
+})();
 const UPLOADS = path.join(ROOT, 'uploads');
 const NOTES   = path.join(DATA, 'notes.json');
 const CONF    = path.join(DATA, 'config.json');
@@ -439,7 +444,10 @@ const server = http.createServer((req, res) => {
     return send(res, 404, 'Not found');
   }
 
-  if (url === '/healthz') return send(res, 200, 'ok');
+  // The build this process actually started with. pull.sh compares it with the
+  // version it just installed, so a restart that silently did not happen is
+  // caught instead of passing as healthy.
+  if (url === '/healthz') return send(res, 200, 'ok ' + BUILD);
   if (url === '/favicon.ico') {   // avoid a 404 in every visitor's console
     const f = path.join(PUBLIC, 'favicon.svg');
     if (fs.existsSync(f)) return serveStatic(req, res, '/favicon.svg');
