@@ -1,8 +1,21 @@
 /* Colours, fonts, easing curves, dark mode, reduced motion.
-   Change a colour here and it changes everywhere. */
+   Change a colour here and it changes everywhere.
+
+   Both schemes are checked against WCAG AA before they ship: body text,
+   muted text and links clear 4.5:1 on every surface they actually sit on,
+   including the deepest generation box in the tree. Don't adjust a value
+   here by eye - re-run the contrast check in the audit folder. */
 :root{
- --bg:#f6f2e9; --bg2:#fffdf8; --ink:#231f1a; --ink2:#5a5247; --line:#d8cdb8;
- --gold:#8a6d2f; --gold-ink:#6b5422; --link:#836628; --gold2:#f0e6cf; --red:#8c3b2e; --blue:#2f4f6b; --green:#2c6440; --green-soft:#57996b;
+ /* paper */
+ --bg:#f7f3ea; --bg2:#fffefb; --ink:#1e1a14; --ink2:#5c5344; --line:#d6c7aa;
+ /* gold: --gold for borders and rules, --gold-ink and --link for text */
+ --gold:#8a6d2f; --gold-ink:#6a5220; --link:#7c5f22; --gold2:#f1e7d0;
+ --red:#8c3b2e; --blue:#2f4f6b; --green:#2c6440; --green-soft:#57996b;
+ /* the tree's nested boxes, a shade deeper each generation */
+ --gen1:rgba(138,109,47,.045); --gen2:rgba(138,109,47,.085);
+ --gen3:rgba(138,109,47,.125); --gen4:rgba(138,109,47,.165);
+ /* a page that is lit rather than flat */
+ --page:radial-gradient(1200px 620px at 50% -12%,#fffdf6 0%,#f7f3ea 62%,#f2ece0 100%);
  --shadow:0 1px 2px rgba(60,45,20,.05),0 10px 30px -12px rgba(60,45,20,.18);
  --shadow2:0 2px 6px rgba(60,45,20,.07),0 18px 44px -16px rgba(60,45,20,.26);
  --serif:'Frank Ruhl Libre','Spectral',Georgia,'Times New Roman',serif;
@@ -12,10 +25,14 @@
  --eo:cubic-bezier(.23,1,.32,1); --eio:cubic-bezier(.77,0,.175,1);
 }
 @media (prefers-color-scheme:dark){:root{
- --bg:#17150f; --bg2:#201d16; --ink:#efe8da; --ink2:#b3a894; --line:#3a352a;
- --gold:#d2b26b; --gold-ink:#e3c88a; --link:#dcc083; --gold2:#2e2718; --red:#e0836f; --blue:#8fb6d4; --green:#8ed4a4; --green-soft:#7fc795;
- --shadow:0 1px 2px rgba(0,0,0,.35),0 10px 30px -12px rgba(0,0,0,.6);
- --shadow2:0 2px 6px rgba(0,0,0,.4),0 18px 44px -16px rgba(0,0,0,.7);
+ --bg:#131109; --bg2:#1e1b13; --ink:#f2ece0; --ink2:#b6ab95; --line:#3c372a;
+ --gold:#d9b96f; --gold-ink:#e6cd92; --link:#e0c68c; --gold2:#2f2717;
+ --red:#e8917c; --blue:#93bcdb; --green:#8ed4a4; --green-soft:#7fc795;
+ --gen1:rgba(217,185,111,.05); --gen2:rgba(217,185,111,.09);
+ --gen3:rgba(217,185,111,.13); --gen4:rgba(217,185,111,.17);
+ --page:radial-gradient(1200px 620px at 50% -12%,#221d12 0%,#17140c 58%,#100e08 100%);
+ --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -12px rgba(0,0,0,.65);
+ --shadow2:0 2px 6px rgba(0,0,0,.45),0 18px 44px -16px rgba(0,0,0,.75);
  --wa:#2ec16a;}}
 @media (prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition-property:opacity,background-color,border-color,color!important;transition-duration:150ms!important}

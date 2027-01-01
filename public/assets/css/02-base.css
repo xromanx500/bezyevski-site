@@ -1,6 +1,12 @@
 /* Reset, body text, links, focus ring, page width, skip link. */
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.75;letter-spacing:.002em;-webkit-text-size-adjust:100%;overflow-x:hidden}
+/* the browser's own grey flash on tap fights the pressed states below */
+html{-webkit-tap-highlight-color:transparent}
+button,a,[role="button"],summary{touch-action:manipulation}
+button,[role="button"]{user-select:none;-webkit-user-select:none}
+/* 16px is the size below which iOS zooms the page on focus and never zooms back */
+input,textarea,select{font-size:16px}
+body{margin:0;background:var(--bg);background-image:var(--page);background-attachment:fixed;color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.75;letter-spacing:.002em;-webkit-text-size-adjust:100%;overflow-x:hidden}
 @media(max-width:600px){body{font-size:16px}}
 /* link text needs 4.5:1 on the page background; --gold is for borders and accents */
 a{color:var(--link)}
