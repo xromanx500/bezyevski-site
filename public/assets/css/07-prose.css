@@ -2,3 +2,23 @@
 .prose{max-width:760px;padding-inline-start:1.2em}
 .prose li,.prose p{margin:0 0 14px}
 #aboutlist p{padding:0}
+
+/* The opening, directly under the title: a shade larger, because it is the
+   first thing a stranger arriving from a search engine reads. */
+.prose.lead p{font-size:1.06rem;line-height:1.75}
+
+/* "Help us complete the puzzle": each open question carries its own button,
+   so a reader who knows one answer does not have to hunt for where to write. */
+.asks li{margin-bottom:18px}
+.ask-t{margin-bottom:7px}
+.ask-b{
+ display:inline-block;padding:7px 14px;
+ border:1px solid var(--gold);border-radius:999px;
+ background:transparent;color:var(--link);font:inherit;font-size:.86rem;
+ cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;
+ transition:background .14s var(--eo),color .14s var(--eo);
+}
+.ask-b:active{transform:scale(.98)}
+@media(hover:hover) and (pointer:fine){
+ .ask-b:hover{background:var(--gold2)}
+}

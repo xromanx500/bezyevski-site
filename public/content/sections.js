@@ -1,6 +1,111 @@
-/* The two written sections: "Still unknown" and "About the research".
-   Each is a list of paragraphs per language. HTML tags like <b> are allowed. */
+/* The written sections of the page, each a list of paragraphs per language.
+   HTML tags like <b> are allowed.
+
+   intro  - the opening at the top of the page: who this family was and what
+            is being looked for. It is the first thing a stranger arriving
+            from a search engine reads, so it carries the story in small.
+   story  - the long account, built only from what the documents show.
+            Where the research is unsure, the paragraph says so.
+   unknown- the open questions, under "Help us complete the puzzle"
+   about  - how the research was done, and its rules
+*/
 window.SECTIONS = {
+intro:{he:[
+"שתי משפחות נפגשות בעמוד הזה. האחת יהודית, מאזור מוזיר שבפולסיה — מיכאלקי, קלינקוביצ'י, ז'יטקוביצ'י, קופטקביצ'י. השנייה איכרים פרבוסלבים מליטבינוביצ'י הגדולה ומדוידובקה, כמה עשרות קילומטרים משם. שתיהן חיו באותה פינה של בלארוס מאות שנים בלי להיפגש, עד שנולדו הוריי.",
+"רובם כבר לא כאן, וחלקם נעלמו בלי שנשאר מהם אפילו תאריך. את מה שיש כאן אספתי ממסמכים — רשימות פינוי, גיליונות עיטורים, פנקסי כנסייה, מצבות, דפי עד ביד ושם — ולא מהזיכרון בלבד. כל שם נבדק, וכל מה שלא נמצא רשום כאן כלא נמצא.",
+"ואני עדיין מחפש. יש שמות שנעצרים באמצע, נשים ששם נעורן אבד, וקברים שלא מצאתי. אם אחד השמות כאן מוכר לכם, או ששמעתם סיפור דומה במשפחה שלכם — אני רוצה לשמוע."],
+ru:[
+"На этой странице встречаются две семьи. Одна еврейская, из Мозырского края на Полесье — Михалки, Калинковичи, Житковичи, Копаткевичи. Другая — православные крестьяне из Больших Литвиновичей и Давыдовки, в нескольких десятках километров оттуда. Обе жили в одном уголке Беларуси веками и не встречались, пока не родились мои родители.",
+"Большинства из них уже нет, а от некоторых не осталось даже даты. Всё, что здесь собрано, взято из документов — эвакуационных списков, наградных листов, церковных метрических книг, надгробий, листов свидетельских показаний Яд Вашем, — а не только из памяти. Каждое имя проверено, и всё, что не нашлось, так и записано: не найдено.",
+"И я продолжаю искать. Есть линии, обрывающиеся на середине, женщины, чьи девичьи фамилии утрачены, и могилы, которые я не нашёл. Если какое-то имя здесь вам знакомо или в вашей семье рассказывали похожую историю — напишите мне."],
+en:[
+"Two families meet on this page. One Jewish, from the Mozyr area of Polesia — Mikhalki, Kalinkovichi, Zhitkovichi, Kopatkevichi. The other Orthodox peasants from Bolshiye Litvinovichi and Davidovka, a few dozen kilometres away. Both lived in the same corner of Belarus for centuries without meeting, until my parents were born.",
+"Most of them are gone, and of some not even a date remains. What is here was gathered from documents — evacuation lists, award sheets, church registers, gravestones, Yad Vashem testimony pages — and not from memory alone. Every name was checked, and whatever was not found is recorded here as not found.",
+"And I am still looking. There are lines that stop halfway, women whose maiden names are lost, and graves I have not found. If a name here is familiar to you, or your own family told a similar story, I would like to hear from you."]},
+story:{he:[
+"<b>מיכאלקי, עד 1924.</b> לפי אלכסנדר בזוייבסקי, המקור המשפחתי המרכזי שלנו, כל הבזוייבסקי גרו עד 1924 בכפר מיכאלקי שליד מוזיר, ומשם עברו לקלינקוביצ'י. התאריך מתיישב עם המסמכים: פימה, בנו של יבסיי, נולד בדצמבר 1915 באזור מוזיר. הכפר עצמו כבר לא קיים — הוא פורק בשנות השבעים.",
+
+"<b>יבסיי, שאין לו עקבות.</b> שמו של יבסיי בזוייבסקי מאושר פעמיים, ושתי הפעמים דרך בניו: יוסף רשום בקטלוג הקברים כ\"יבסייביץ'\", ופימה רשום כך בתיקו הצבאי. אבל יבסיי עצמו אינו מופיע בשום ארכיון צבאי, ואינו קבור באף אחד משני בתי הקברות של קלינקוביצ'י. זה הפער הגדול ביותר בעץ הזה.",
+
+"<b>הצד השני של קלינקוביצ'י.</b> משפחת ז'וראבל הגיעה מקופטקביצ'י וגרה ברחוב קומסומולסקיה. אהרון ופייגה — שם אביה ישראל — גידלו שם את ביילה ואת זליק. המסמך הצבאי של זליק הוא שמסר לנו את שניהם, ובו גם הכתובת: קומסומולסקיה 5.",
+
+"<b>זליק, 1940.</b> אבא זכר שאח של ביילה נהרג בגבול. במאגר הצבאי הרוסי יש זליק ארונוביץ' ז'וראבל אחד בלבד: מקלינקוביצ'י, גויס בינואר 1940, נעדר במרץ 1940. כלומר הוא נפל במלחמה מול פינלנד ולא מול הגרמנים. בשולי המסמך כתב הפקיד ביד: \"נבדק מול הרשימה הפינית\". בן עשרים ואחת. בתוך המשפחה נשמרה השנה 1941 — כנראה ההנחה הרווחת שכל מי שנעלם נעלם במלחמה הגדולה.",
+
+"<b>אוגוסט 1941.</b> הגרמנים נכנסו לאזור ב־6 באוגוסט 1941. הקהילות היהודיות של הפולסיה הושמדו בחודשים שאחרי. בכפר ליודנביצ'י שבנפת ז'יטקוביצ'י, שבו חיה משפחת דוברינסקי — משפחתה של רחיל — נרצחו 22 אנשים באוגוסט 1941, כמעט כל הכפר. הנתונים מדפי העד ביד ושם.",
+
+"<b>מי שהספיק לצאת.</b> רחיל אפשטיין יצאה מז'יטקוביצ'י ב־1942 עם שני ילדיה, ארקדי בן הארבע ומישה התינוק. ברשימת הפינוי, שורות 1587 ו־1588: \"אפשטיין אברם נחמוביץ', 1938, יהודי\". ראש משק הבית היא פאניה אברמובנה דוברינסקיה, אחותה, ספרית במקצועה. הם הגיעו לכפר נחאייבסקאיה שבמחוז סטלינגרד — בדיוק לאזור שאליו נעה החזית. זינאידה, שהייתה אז בת ארבע, פונתה לחלילובו שבמחוז צ'קאלוב.",
+
+"<b>נחמיה, שנשאר מאחור.</b> אביו של ארקדי אינו ברשימת הפינוי עם רחיל והילדים. הוא אינו בארכיון הצבאי, ואינו במאגר הפרטיזנים הבלארוסי על 400,000 שמותיו. הוא גם אינו קבור ליד רחיל בנגורנויה — סרקתי שם את כל אות Э. עובדה אחת סוגרת קצה אחד: טימופיי, בנו הצעיר, נולד אחרי אוגוסט 1942. כלומר נחמיה היה בחיים אחרי תחילת המלחמה.",
+
+"<b>פימה, שעבר את כולה.</b> אחיו של יוסף גויס בחרקוב במאי 1941 ועבר את המלחמה כולה, עד דרגת סרן במשמר. גיליון הפרס מדצמבר 1942 מתאר מה עשה: ליווה שיירות משאיות עם תחמושת ומזון אל קו החזית, ותחת הפצצות אוויריות באזור קלטסקאיה הוציא את המשאיות מההפצצה והשלים את המשימות בלי לאבד רכב אחד. קלטסקאיה היא חזית סטלינגרד, סתיו 1942. הוא קיבל פעמיים את מדליית \"על אומץ לב\", את מדליית ההגנה על סטלינגרד, את מסדר הכוכב האדום, את מסדר המלחמה הפטריוטית, ואת מדליית כיבוש בודפשט. ב־1985 קיבל שוב את מסדר המלחמה הפטריוטית — עיטור שחולק רק לוותיקים שהיו אז בחיים.",
+
+"<b>והצד השני של המשפחה.</b> בליטבינוביצ'י הגדולה, כפר איכרים פרבוסלבי, נולד ב־12 בינואר 1890 סאווה צורקו. הרשומה שלו נמצאה בפנקס הכנסייה של מחוז מינסק: \"איכר מהכפר ליטבינוביצ'י הגדולה, איוון איוונוב צורקו ואשתו החוקית אנה טיטובה, שניהם פרבוסלבים\". איוון ואנה הם הדור החמישי אחורה.",
+
+"<b>סאווה לא חזר.</b> אמא אומרת שלא חזר מהמלחמה, אבל הוא אינו ברשימות הנעדרים. עברתי על כל חמישים רשומות צורקו מהכפר ולא מצאתי אותו. ב־1941 הוא היה בן חמישים ואחת והכפר היה תחת כיבוש מהקיץ — סביר שלא גויס כלל, וייתכן שנספה כאזרח.",
+
+"<b>הכפר שנשרף.</b> מריה, בתם של סאווה וקטרינה, נולדה באוקטובר 1940. היא הייתה בת שלוש כשליטבינוביצ'י הגדולה נשרפה, וגדלה אצל סבתה. היא נפטרה ב־1988, בת ארבעים ושבע, מבעיות לב.",
+
+"<b>ניקולאי גבוזד.</b> אביו של סבא ולדימיר נהרג במלחמה, ושם אביו שלו אינו ידוע — וזו נקודת העצירה של כל הענף. סרקתי את ארכיון הנפגעים כולו: אין אף ניקולאי גבוזד יליד 1885–1915 משלושת הכפרים שנפל במלחמת העולם. ההיעדר הזה הוא עצמו רמז. ייתכן שנפל במלחמת פינלנד, כמו זליק, שנה וחצי קודם.",
+
+"<b>מה שבא אחרי.</b> ארקדי וזינאידה עבדו שניהם במוזיר, באותו מוסד — המרכז לעיוורים. הם לא נישאו, ולכן אבא נושא את שם המשפחה של אמו. ארקדי נהרג במוזיר בשנת 2000, כהולך רגל במעבר חציה. ולדימיר עבד במשק כנהג טרקטור ונפטר בינואר 1993, כשרומן היה בן שמונה חודשים.",
+
+"<b>ובסוף, ישראל.</b> ביילה נפטרה ב־2011 בגיל תשעים ושבע וקבורה בכרמיאל. זינאידה נפטרה ב־2022 וקבורה שם לידה, ולצידה אחותה קלאודיה. טימופיי, אחיו הצעיר של ארקדי שנולד אחרי הפינוי, עלה לישראל ויש לו שתי בנות. מישה קבור בארצות הברית. נינה קבורה בישראל. מה שהתחיל בכפר ליד מוזיר מפוזר היום על פני שלוש יבשות."],
+ru:[
+"<b>Михалки, до 1924 года.</b> По словам Александра Безуевского, главного семейного источника, все Безуевские до 1924 года жили в деревне Михалки под Мозырем, а оттуда перебрались в Калинковичи. Дата согласуется с документами: Фима, сын Евсея, родился в декабре 1915 года в Мозырском районе. Самой деревни больше нет — её расселили в семидесятых.",
+
+"<b>Евсей, от которого не осталось следов.</b> Имя Евсея Безуевского подтверждается дважды, и оба раза через сыновей: Иосиф записан в кладбищенском каталоге как «Евсеевич», и Фима так же записан в своём военном деле. Но самого Евсея нет ни в одном военном архиве, и он не похоронен ни на одном из двух калинковичских кладбищ. Это самый большой пробел в этом древе.",
+
+"<b>Другая сторона Калинковичей.</b> Семья Журавель пришла из Копаткевичей и жила на улице Комсомольской. Арон и Фейга — её отца звали Израиль — растили там Бейлу и Зелика. Именно военный документ Зелика дал нам обоих, и в нём же адрес: Комсомольская, 5.",
+
+"<b>Зелик, 1940 год.</b> Отец помнил, что брат Бейлы погиб на границе. В российском военном архиве есть ровно один Зелик Аронович Журавель: из Калинковичей, призван в январе 1940 года, пропал без вести в марте 1940 года. То есть он погиб на финской войне, а не на немецкой. На полях документа писарь приписал от руки: «сверено с финским списком». Двадцать один год. В семье сохранился 1941 год — вероятно, обычное предположение, что всякий пропавший пропал на большой войне.",
+
+"<b>Август 1941 года.</b> Немцы вошли в этот район 6 августа 1941 года. Еврейские общины Полесья были уничтожены в последующие месяцы. В деревне Людневичи Житковичского района, где жила семья Добринских — семья Рахили, — в августе 1941 года были убиты 22 человека, почти вся деревня. Данные взяты из листов свидетельских показаний Яд Вашем.",
+
+"<b>Те, кто успел уйти.</b> Рахиль Эпштейн выехала из Житковичей в 1942 году с двумя детьми — четырёхлетним Аркадием и младенцем Мишей. В эвакуационном списке, строки 1587 и 1588: «Эпштейн Абрам Нахмович, 1938, еврей». Главой хозяйства записана Фаня Абрамовна Добринская, её сестра, парикмахер по профессии. Они добрались до села Нехаевская Сталинградской области — ровно туда, куда двигался фронт. Зинаида, которой тогда было четыре года, была эвакуирована в Халилово Чкаловской области.",
+
+"<b>Нехемия, оставшийся позади.</b> Отца Аркадия нет в эвакуационном списке вместе с Рахилью и детьми. Его нет в военном архиве и нет в белорусской базе партизан с её 400 000 именами. Он не похоронен и рядом с Рахилью в Нагорной — я просмотрел там всю букву Э. Один факт закрывает один край: Тимофей, его младший сын, родился после августа 1942 года. Значит, Нехемия был жив уже после начала войны.",
+
+"<b>Фима, прошедший её всю.</b> Брат Иосифа был призван в Харькове в мае 1941 года и прошёл всю войну, до звания гвардии капитана. Наградной лист от декабря 1942 года рассказывает, что он делал: сопровождал колонны машин с боеприпасами и продовольствием к линии фронта и под авиационными бомбёжками в районе Клетской вывел машины из-под удара, выполнив задания без потери единицы транспорта. Клетская — это Сталинградский фронт, осень 1942 года. Он дважды получил медаль «За отвагу», медаль «За оборону Сталинграда», орден Красной Звезды, орден Отечественной войны и медаль «За взятие Будапешта». В 1985 году он снова получил орден Отечественной войны — награду, которую вручали только живым на тот момент ветеранам.",
+
+"<b>И другая сторона семьи.</b> В Больших Литвиновичах, православной крестьянской деревне, 12 января 1890 года родился Савва Цурко. Его запись нашлась в метрической книге Минской губернии: «крестьянин деревни Большие Литвиновичи, Иван Иванов Цурко и законная жена его Анна Титова, оба православные». Иван и Анна — пятое поколение назад.",
+
+"<b>Савва не вернулся.</b> Мама говорит, что он не вернулся с войны, но в списках пропавших без вести его нет. Я просмотрел все пятьдесят записей Цурко из этой деревни и не нашёл его. В 1941 году ему был пятьдесят один год, и деревня была под оккупацией с лета — вероятно, его вовсе не призывали, и возможно, он погиб как гражданский.",
+
+"<b>Сожжённая деревня.</b> Мария, дочь Саввы и Екатерины, родилась в октябре 1940 года. Ей было три года, когда Большие Литвиновичи сожгли, и росла она у бабушки. Умерла в 1988 году, в сорок семь лет, от болезни сердца.",
+
+"<b>Николай Гвоздь.</b> Отец деда Владимира погиб на войне, а его собственное отчество неизвестно — и на этом вся ветвь останавливается. Я просмотрел весь архив потерь: нет ни одного Николая Гвоздя 1885–1915 годов рождения из трёх этих деревень, погибшего в Отечественную войну. Само это отсутствие — подсказка. Возможно, он погиб на финской войне, как Зелик полутора годами раньше.",
+
+"<b>Что было потом.</b> Аркадий и Зинаида оба работали в Мозыре, в одном и том же учреждении — в центре для слепых. Они не поженились, поэтому отец носит фамилию матери. Аркадий погиб в Мозыре в 2000 году, пешеходом на переходе. Владимир работал в хозяйстве трактористом и умер в январе 1993 года, когда Роману было восемь месяцев.",
+
+"<b>И наконец, Израиль.</b> Бейла умерла в 2011 году в возрасте девяноста семи лет и похоронена в Кармиэле. Зинаида умерла в 2022 году и похоронена там же рядом, а возле неё — её сестра Клавдия. Тимофей, младший брат Аркадия, родившийся после эвакуации, репатриировался в Израиль, у него две дочери. Миша похоронен в США. Нина похоронена в Израиле. То, что началось в деревне под Мозырем, разошлось сегодня по трём континентам."],
+en:[
+"<b>Mikhalki, until 1924.</b> According to Alexander Bezuevsky, our main family source, all the Bezuevskys lived until 1924 in the village of Mikhalki near Mozyr, and moved from there to Kalinkovichi. The date fits the documents: Fima, Yevsey's son, was born in December 1915 in the Mozyr area. The village itself no longer exists — it was dissolved in the seventies.",
+
+"<b>Yevsey, who left no trace.</b> Yevsey Bezuevsky's name is confirmed twice, both times through his sons: Yosef is recorded in the cemetery catalogue as \"Yevseyevich\", and Fima is recorded the same way in his military file. But Yevsey himself appears in no military archive, and he is buried in neither of Kalinkovichi's two cemeteries. This is the largest gap in this tree.",
+
+"<b>The other side of Kalinkovichi.</b> The Zhuravel family came from Kopatkevichi and lived on Komsomolskaya Street. Aron and Feiga — her father was called Israel — raised Beila and Zelik there. It was Zelik's military document that gave us both of them, and the address with them: Komsomolskaya 5.",
+
+"<b>Zelik, 1940.</b> My father remembered that a brother of Beila was killed at the border. The Russian military database holds exactly one Zelik Aronovich Zhuravel: from Kalinkovichi, conscripted in January 1940, missing in March 1940. So he fell in the war against Finland, not against the Germans. In the margin of the document a clerk wrote by hand: \"checked against the Finnish list\". Twenty-one years old. Inside the family the year 1941 was remembered — probably the common assumption that anyone who vanished vanished in the great war.",
+
+"<b>August 1941.</b> The Germans entered the area on 6 August 1941. The Jewish communities of Polesia were destroyed in the months that followed. In the village of Lyudnevichi in the Zhitkovichi district, where the Dobrinsky family lived — Rahil's family — 22 people were murdered in August 1941, almost the whole village. The figures come from Yad Vashem testimony pages.",
+
+"<b>Those who got out in time.</b> Rahil Epstein left Zhitkovichi in 1942 with her two children, four-year-old Arkady and the baby Misha. In the evacuation list, rows 1587 and 1588: \"Epstein Abram Nakhmovich, 1938, Jew\". The head of household is Fanya Abramovna Dobrinskaya, her sister, a hairdresser by trade. They reached the village of Nekhayevskaya in the Stalingrad region — exactly where the front was heading. Zinaida, then four years old, was evacuated to Khalilovo in the Chkalov region.",
+
+"<b>Nekhemia, who stayed behind.</b> Arkady's father is not on the evacuation list with Rahil and the children. He is not in the military archive, and not in the Belarusian partisan database with its 400,000 names. Nor is he buried beside Rahil in Nagornaya — I scanned the whole letter Э there. One fact closes one end: Timofey, his youngest son, was born after August 1942. So Nekhemia was alive after the war began.",
+
+"<b>Fima, who went through all of it.</b> Yosef's brother was conscripted in Kharkov in May 1941 and went through the entire war, reaching the rank of Guards captain. The award sheet from December 1942 describes what he did: he escorted truck convoys carrying ammunition and food to the front line, and under air bombardment near Kletskaya he brought the trucks out from under the attack and completed the tasks without losing a single vehicle. Kletskaya is the Stalingrad front, autumn 1942. He received the medal \"For Courage\" twice, the medal for the Defence of Stalingrad, the Order of the Red Star, the Order of the Patriotic War, and the medal for the Capture of Budapest. In 1985 he received the Order of the Patriotic War again — an award given only to veterans who were alive at the time.",
+
+"<b>And the other side of the family.</b> In Bolshiye Litvinovichi, an Orthodox peasant village, Savva Tsurko was born on 12 January 1890. His record was found in the church register of Minsk province: \"peasant of the village of Bolshiye Litvinovichi, Ivan Ivanov Tsurko and his lawful wife Anna Titova, both Orthodox\". Ivan and Anna are five generations back.",
+
+"<b>Savva did not come back.</b> My mother says he did not return from the war, but he is not on the missing lists. I went through all fifty Tsurko records from the village and did not find him. In 1941 he was fifty-one and the village had been under occupation since the summer — he was probably never conscripted at all, and may have died as a civilian.",
+
+"<b>The village that was burned.</b> Maria, daughter of Savva and Katerina, was born in October 1940. She was three when Bolshiye Litvinovichi was burned, and she was raised by her grandmother. She died in 1988, at forty-seven, of heart disease.",
+
+"<b>Nikolai Gvozd.</b> Grandfather Vladimir's father was killed in the war, and his own patronymic is unknown — and the whole branch stops there. I scanned the entire casualty archive: there is no Nikolai Gvozd born 1885–1915 from any of the three villages who fell in the Second World War. That absence is itself a clue. He may have fallen in the Finnish war, as Zelik did eighteen months earlier.",
+
+"<b>What came after.</b> Arkady and Zinaida both worked in Mozyr, at the same institution — the centre for the blind. They did not marry, which is why my father carries his mother's surname. Arkady was killed in Mozyr in the year 2000, a pedestrian on a crossing. Vladimir worked on the collective farm as a tractor driver and died in January 1993, when Roman was eight months old.",
+
+"<b>And finally, Israel.</b> Beila died in 2011 at the age of ninety-seven and is buried in Karmiel. Zinaida died in 2022 and is buried there beside her, and next to her lies her sister Klaudia. Timofey, Arkady's younger brother born after the evacuation, emigrated to Israel and has two daughters. Misha is buried in the United States. Nina is buried in Israel. What began in a village near Mozyr is spread today across three continents."]},
 unknown:{he:[
  "<b>שם אביו של נחמיה אפשטיין.</b> זו השאלה המרכזית של כל המחקר. לפי הפטרונים, אביו של ארקדי נקרא נחום/נחמיה — אבל מי היה אביו שלו, לא ידוע. העד האחרון שעשוי לדעת הוא טימופיי.",
  "<b>שם האב של ניקולאי גבוזד.</b> חוסם את כל צד אמא. העדה האחרונה היא זויה, אחותו של ולדימיר, שגרה בסווטלוגורסק.",
