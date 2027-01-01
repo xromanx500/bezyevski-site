@@ -1,0 +1,61 @@
+/* Families found in archives whose link to us is not proven. */
+Object.assign(window.PEOPLE,{
+movsha:P("ענף מובשה ז'וראבל","Ветвь Мовши Журавеля","The Movsha Zhuravel branch","קלינקוביצ'י · קרבה לא הוכחה","Калинковичи · родство не доказано","Kalinkovichi · kinship unproven",{side:"f",badge:"v",hyp:1,b:[
+ T("משפחת ז'וראבל נוספת שישבה בקלינקוביצ'י, <b>ברחוב קומסומולסקיה</b> — אותו רחוב של אהרון ופייגה.",
+   "Ещё одна семья Журавель, жившая в Калинковичах, <b>на улице Комсомольской</b> — той же улице, что Арон и Фейга.",
+   "Another Zhuravel family that lived in Kalinkovichi, <b>on Komsomolskaya Street</b> — the same street as Aron and Feiga."),
+ T("<b>מובשה (מויסיי) ז'וראבל, יליד 1861, ואשתו ליזה, ילידת 1862 — שניהם נרצחו בשואה.</b>",
+   "<b>Мовша (Моисей) Журавель, 1861 года рождения, и его жена Лиза, 1862 года — оба убиты в Холокосте.</b>",
+   "<b>Movsha (Moisey) Zhuravel, born 1861, and his wife Liza, born 1862 — both murdered in the Holocaust.</b>"),
+ T("שלושת בניהם: <b>לזר מויסייביץ'</b> (1891–1972, שרד, קבור בקלינקוביצ'י) · <b>גילר מובשוביץ'</b> (1903, נעדר 1944) · <b>יוסיף מובשוביץ'</b> (1910, סגן־משנה, שרד — ברשימת הניצולים בכתובת קומסומולסקיה 1).",
+   "Трое их сыновей: <b>Лазарь Моисеевич</b> (1891–1972, выжил, похоронен в Калинковичах) · <b>Гилер Мовшевич</b> (1903, пропал без вести в 1944) · <b>Иосиф Мовшевич</b> (1910, младший лейтенант, выжил — в списке выживших по адресу Комсомольская 1).",
+   "Their three sons: <b>Lazar Moiseevich</b> (1891–1972, survived, buried in Kalinkovichi) · <b>Giler Movshevich</b> (1903, missing 1944) · <b>Iosif Movshevich</b> (1910, junior lieutenant, survived — in the survivors' list at Komsomolskaya 1).")],
+ im:[["lazar_grave",T("המצבה של לזר, קלינקוביצ'י","Надгробие Лазаря, Калинковичи","Lazar's gravestone, Kalinkovichi")]]}),
+
+kopat:P("ענף חיים ז'וראבל מקופטקביצ'י","Ветвь Хаима Журавеля из Копаткевичей","The Khaim Zhuravel branch of Kopatkevichi","קרבה לא הוכחה","Родство не доказано","Kinship unproven",{side:"f",badge:"v",hyp:1,b:[
+ T("סשה אמר שז'וראבל הגיעו מקופטקביצ'י, ושם יש שושלת מתועדת של ארבעה דורות:",
+   "Саша говорил, что Журавели пришли из Копаткевичей, и там есть документированная родословная в четыре поколения:",
+   "Sasha said the Zhuravels came from Kopatkevichi, and there a documented four-generation line exists:"),
+ T("<b>אהרן → חיים בן אהרן</b> (בעל נכס, בוחרי הדומה 1907) <b>× ציפה לבית זייצ'יק → אהרן חיימוביץ' (1902) וגרש חיימוביץ' (1904)</b>.",
+   "<b>Арон → Хаим Аронович</b> (владелец недвижимости, список выборщиков Думы 1907) <b>× Ципа, урожд. Зайчик → Арон Хаимович (1902) и Герш Хаимович (1904)</b>.",
+   "<b>Aron → Khaim son of Aron</b> (a property owner in the 1907 Duma voters' list) <b>× Tzipa née Zaichik → Aron Khaimovich (1902) and Gersh Khaimovich (1904)</b>."),
+ T("<b>גרש ז'וראבל, 1904–26.2.1943</b>, פועל, נפל בקרב בקורסק. אשתו קיילה לבית שרמן. ילדיהם: רייסה (שרדה והגישה את דפי העד), דינה ילידת 1931 (פונתה, שרדה), ו<b>צילה ילידת 1939 — נרצחה בקופטקביצ'י ב־1943 בגיל ארבע</b>.",
+   "<b>Герш Журавель, 1904 – 26.2.1943</b>, рабочий, погиб в бою под Курском. Жена Кейла, урожд. Шерман. Их дети: Раиса (выжила и подала листы свидетельских показаний), Дина 1931 года (эвакуирована, выжила) и <b>Циля 1939 года — убита в Копаткевичах в 1943 году, в четыре года</b>.",
+   "<b>Gersh Zhuravel, 1904 – 26 Feb 1943</b>, a labourer, fell in battle at Kursk. His wife Keila née Sherman. Their children: Raisa (survived and submitted the pages of testimony), Dina born 1931 (evacuated, survived), and <b>Tzilya born 1939 — murdered in Kopatkevichi in 1943, aged four</b>."),
+ T("ביילה ילידת 1913, ולכן אהרן חיימוביץ' יליד 1902 אינו יכול להיות אביה. שתי משפחות נפרדות עם אותם שמות חוזרים.",
+   "Бейла 1913 года рождения, поэтому Арон Хаимович 1902 года не может быть её отцом. Две разные семьи с одними и теми же повторяющимися именами.",
+   "Beila was born in 1913, so Aron Khaimovich, born 1902, cannot be her father. Two separate families sharing the same recurring names.")],
+ src:"collections.yadvashem.org/en/names/1815697"}),
+
+sosya:P("סוסיה סרולבנה ז'וראבל","Сося Сроловна Журавель","Sosya Zhuravel","אולי אחותה של פייגה","Возможно, сестра Фейги","Possibly Feiga's sister",{side:"f",badge:"pr",hyp:1,y:"1897–1964",b:[
+ T("קבורה בבית הקברות הישן בקלינקוביצ'י. הפטרונים שלה — <b>סרולבנה</b> — הוא אותו שם אב כמו של פייגה, <b>איזראילובנה</b> (ישראל = סרול).",
+   "Похоронена на старом кладбище в Калинковичах. Её отчество — <b>Сроловна</b> — то же имя отца, что у Фейги, <b>Израилевны</b> (Израиль = Сроль).",
+   "Buried in the old cemetery at Kalinkovichi. Her patronymic — <b>Srolovna</b> — is the same father's name as Feiga's <b>Izrailovna</b> (Israel = Srol)."),
+ T("שתיהן ז'וראבל, שתיהן בקלינקוביצ'י, שתיהן בנות ישראל. <b>השערה: אחיות.</b> לא מוכח — \"סרולבנה\" יכול להיות שם אביה לפני נישואיה.",
+   "Обе Журавель, обе в Калинковичах, обе дочери Израиля. <b>Гипотеза: сёстры.</b> Не доказано — «Сроловна» может быть именем её отца до замужества.",
+   "Both Zhuravel, both in Kalinkovichi, both daughters of Israel. <b>Hypothesis: sisters.</b> Unproven — \"Srolovna\" may be her father's name from before her marriage.")],
+ im:[["sosya_grave",T("המצבה בקלינקוביצ'י","Надгробие в Калинковичах","The gravestone at Kalinkovichi")]]}),
+
+rechitsa:P("שושלת רצ'יצה","Безуевские из Речицы, 1765–1907","The Rechitsa line","קו מתועד · החיבור ליבסיי לא מוכח","Документированная линия · связь с Евсеем не доказана","A documented line · the link to Yevsey unproven",{side:"f",badge:"pr",hyp:1,b:[
+ T("<b>הקו הארוך ביותר שנמצא בשם בזוייבסקי.</b> מתועד במסמכי ארכיון מקוריים, אך עדיין לא חובר ליבסיי.",
+   "<b>Самая длинная найденная линия под фамилией Безуевский.</b> Документирована подлинными архивными документами, но пока не связана с Евсеем.",
+   "<b>The longest line found under the Bezuevsky name.</b> Documented in original archival records, but not yet connected to Yevsey."),
+ T("<b>רוויזיה, רצ'יצה, 27.4.1834</b> (NHAB מינסק 333/9/346). משק הבית של <b>יודקה בן שלום</b>, בן 42, ואשתו <b>חסיה</b>. בניו: <b>יבסיי</b> (בן 4, \"גויס 1829\" — קנטוניסט), <b>מובשה</b>, <b>פרוים</b>. בתו שיינה.",
+   "<b>Ревизская сказка, Речица, 27.4.1834</b> (НИАБ Минск 333/9/346). Двор <b>Юдки Шоломовича</b>, 42 лет, и его жены <b>Хаси</b>. Сыновья: <b>Евсей</b> (4 года, «отдан в рекруты 1829» — кантонист), <b>Мовша</b>, <b>Фроим</b>. Дочь Шейна.",
+   "<b>Revision list, Rechitsa, 27 Apr 1834</b> (NHAB Minsk 333/9/346). The household of <b>Yudka son of Sholom</b>, aged 42, and his wife <b>Khasya</b>. His sons: <b>Yevsey</b> (aged 4, \"recruited 1829\" — a cantonist), <b>Movsha</b>, <b>Froim</b>. His daughter Sheyna."),
+ T("→ <b>שלום בזוייבסקי</b> נולד בערך ב־1765.",
+   "→ <b>Шолом Безуевский</b> родился около 1765 года.",
+   "→ <b>Sholom Bezuevsky</b> was born about 1765."),
+ T("<b>רוויזיה משלימה, 15.8.1858</b> (333/9/1147): מובשה (40) ובנו חייקל; פרוים (34), אשתו מריאסיה ובנותיו פייגה ופריידה.",
+   "<b>Дополнительная ревизия, 15.8.1858</b> (333/9/1147): Мовша (40) и его сын Хайкель; Фроим (34), жена Марьяся и дочери Фейга и Фрейда.",
+   "<b>Supplementary revision, 15 Aug 1858</b> (333/9/1147): Movsha (40) and his son Khaykel; Froim (34), his wife Mar'yasya and daughters Feyga and Freyda."),
+ T("<b>בוחרי הדומה, קלינקוביצ'י 1907:</b> <b>סרול בן פרוים</b> ו<b>דוד בן סרול</b>, נדל\"ן בשווי 275 רובל.",
+   "<b>Список выборщиков Думы, Калинковичи 1907:</b> <b>Сроль Фроимович</b> и <b>Довид Сролевич</b>, недвижимость стоимостью 275 рублей.",
+   "<b>Duma voters' list, Kalinkovichi 1907:</b> <b>Srol son of Froim</b> and <b>Dovid son of Srol</b>, property valued at 275 roubles each."),
+ T("<b>חיים דוידוביץ' בזוייבסקי</b>, יליד 28.12.1899 בקלינקוביצ'י, בן דוד — מהנדס־קולונל. <b>שני מסדרי לנין, שני מסדרי הדגל האדום, שלושה כוכב אדום</b>, הניצחון על גרמניה ועל יפן. גויס 1919.",
+   "<b>Хаим Давидович Безуевский</b>, родился 28.12.1899 в Калинковичах, сын Давида — инженер-полковник. <b>Два ордена Ленина, два ордена Красного Знамени, три ордена Красной Звезды</b>, медали за победу над Германией и над Японией. В армии с 1919 года.",
+   "<b>Khaim Davidovich Bezuevsky</b>, born 28 Dec 1899 in Kalinkovichi, son of David — an engineer-colonel. <b>Two Orders of Lenin, two Orders of the Red Banner, three of the Red Star</b>, the medals for victory over Germany and over Japan. Enlisted 1919.")],
+ q:T("שתי גרסאות עומדות זו מול זו. סשה: מיכאלקי עד 1924. הארכיון: רצ'יצה וקלינקוביצ'י מ־1834. והן לא בהכרח סותרות — משפחה יכלה לשבת ברצ'יצה, לעבור למיכאלקי, ולחזור ב־1924.",
+     "Две версии стоят друг против друга. Саша: Михалки до 1924 года. Архив: Речица и Калинковичи с 1834 года. И они не обязательно противоречат друг другу — семья могла жить в Речице, перебраться в Михалки и вернуться в 1924 году.",
+     "Two versions stand against each other. Sasha: Mikhalki until 1924. The archive: Rechitsa and Kalinkovichi from 1834. And they need not contradict — a family could have sat in Rechitsa, moved to Mikhalki, and come back in 1924.")})
+});

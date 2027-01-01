@@ -1,0 +1,4 @@
+/* Plain text lists: what is still unknown, about the research. */
+.prose{max-width:760px;padding-inline-start:1.2em}
+.prose li,.prose p{margin:0 0 14px}
+#aboutlist p{padding:0}

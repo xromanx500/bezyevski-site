@@ -1,0 +1,7 @@
+# פתוח למנועי חיפוש, כפי שהוחלט.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+
+Sitemap: https://bezyevski.com/sitemap.xml

@@ -1,0 +1,69 @@
+/* Accessibility toolbar: the floating button, its panel, and the display
+   modes it turns on. The modes are plain classes on <html>, so anything
+   added to the page later inherits them automatically. */
+
+.a11y-btn{position:fixed;inset-block-end:18px;inset-inline-start:18px;z-index:70;
+ width:54px;height:54px;border-radius:50%;border:1px solid var(--line);
+ background:var(--bg2);color:var(--ink);cursor:pointer;display:grid;place-items:center;
+ box-shadow:0 6px 22px -6px rgba(0,0,0,.35);transition:transform 180ms var(--eo)}
+@media(hover:hover) and (pointer:fine){.a11y-btn:hover{transform:scale(1.06)}}
+.a11y-btn:active{transform:scale(.95)}
+
+.a11y-panel{position:fixed;inset-block-end:82px;inset-inline-start:18px;z-index:71;
+ width:min(310px,calc(100vw - 36px));background:var(--bg2);color:var(--ink);
+ border:1px solid var(--line);border-radius:18px;padding:16px;
+ box-shadow:0 18px 50px -14px rgba(0,0,0,.45);
+ visibility:hidden;opacity:0;transform:translateY(10px) scale(.98);
+ transition:opacity 180ms var(--eo),transform 200ms var(--eo),visibility 180ms var(--eo)}
+.a11y-panel.open{visibility:visible;opacity:1;transform:none}
+.a11y-panel h2{font-family:var(--disp);font-size:17px;margin:0 0 4px;font-weight:400}
+.a11y-panel .note{font-size:12.5px;color:var(--ink2);margin:0 0 14px;line-height:1.5}
+.a11y-row{display:flex;gap:8px;margin:0 0 8px}
+.a11y-panel button.opt{flex:1;font:inherit;font-size:14px;min-height:46px;padding:8px 10px;
+ border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;gap:7px;
+ transition:border-color 160ms var(--eo),background 160ms var(--eo)}
+.a11y-panel button.opt:hover{border-color:var(--gold)}
+.a11y-panel button.opt[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.a11y-panel button.wide{width:100%}
+.a11y-panel button.gap{margin-top:8px}
+.a11y-panel .size{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.a11y-panel .size output{min-width:52px;text-align:center;font-size:14px;color:var(--ink2)}
+.a11y-panel .reset{margin-top:6px;background:transparent;color:var(--ink2)}
+.a11y-panel hr{border:0;border-top:1px solid var(--line);margin:14px 0 12px}
+.a11y-panel a.decl{display:block;font-size:14px;text-align:center;padding:10px;border-radius:12px;
+ text-decoration:none;color:var(--ink2);border:1px solid var(--line)}
+.a11y-panel a.decl:hover{border-color:var(--gold);color:var(--ink)}
+
+/* ---- display modes ---- */
+
+/* larger text: everything is sized in rem/em off the root, so one value scales the page */
+html.a11y-size{font-size:calc(100% * var(--a11y-scale,1))}
+
+/* high contrast: pure black on white, heavy borders, no soft shadows */
+html.a11y-contrast{
+ --bg:#fff; --bg2:#fff; --ink:#000; --ink2:#1a1a1a; --line:#000;
+ --gold:#5a4300; --gold2:#fff6dd; --gold-ink:#4a3700;
+ --red:#8a0000; --blue:#00305e; --green:#004d24; --green-soft:#004d24; --wa:#00551f;
+ --shadow:none; --shadow2:none;
+}
+html.a11y-contrast img{filter:contrast(1.15)}
+html.a11y-contrast .node,html.a11y-contrast .branch,html.a11y-contrast .card-contact,
+html.a11y-contrast .gal figure,html.a11y-contrast nav.sticky a,html.a11y-contrast .direct{border-width:2px}
+html.a11y-contrast .node::after{display:none}
+
+/* underline every link and make buttons visibly bounded */
+html.a11y-links a{text-decoration:underline!important;text-underline-offset:3px}
+html.a11y-links .node,html.a11y-links button{outline:1px solid var(--ink);outline-offset:-1px}
+
+/* stop all movement */
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{
+ animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-still .gal figure:hover img,html.a11y-still .node:hover{transform:none!important}
+
+/* the statement dialog reuses the person-card styling */
+#decl .sheetbody h2{font-family:var(--disp);font-weight:400;margin:0 0 14px;font-size:clamp(21px,3.6vw,27px)}
+#decl .sheetbody p{margin:0 0 14px;line-height:1.75}
+#decl .coord{margin-top:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+#decl .coord div{font-size:14.5px;margin:0 0 4px}
+#decl .coord b{color:var(--ink2);font-weight:500}

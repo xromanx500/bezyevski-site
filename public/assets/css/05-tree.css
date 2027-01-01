@@ -1,0 +1,64 @@
+/* The family tree: branches, legs, connectors and the person balloons. */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.me{display:flex;justify-content:center;margin:0 0 6px}
+.sides{display:grid;grid-template-columns:1fr;gap:26px}
+@media(min-width:700px) and (max-width:899px){.branch{padding:22px 18px}}
+@media(min-width:900px){.sides{grid-template-columns:1fr 1fr;gap:22px;align-items:start}}
+.branch{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px 16px 24px;box-shadow:var(--shadow)}
+@media(max-width:600px){.branch{padding:18px 12px 20px;border-radius:16px}}
+.branch>h3{font-family:var(--disp);margin:0 0 18px;text-align:center;font-size:19px;font-weight:400;letter-spacing:.01em}
+.branch.f>h3{color:var(--red)} .branch.m>h3{color:var(--blue)}
+.legs{display:grid;grid-template-columns:1fr;gap:26px}
+
+.leg>h4{margin:0 0 12px;text-align:center;font-size:13px;font-weight:500;color:var(--ink2);letter-spacing:.03em}
+.stack{display:flex;flex-direction:column;align-items:center;gap:0}
+.conn{width:2px;height:16px;background:var(--line);flex:none}
+.node{font:inherit;width:100%;max-width:300px;min-height:48px;text-align:center;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 14px;display:block;color:inherit;position:relative;overflow:hidden;transition:border-color 180ms var(--eo),transform 180ms var(--eo),box-shadow 180ms var(--eo),background 180ms var(--eo)}
+.node::after{content:"";position:absolute;inset:0;background:var(--gold);opacity:0;transition:opacity 180ms var(--eo);pointer-events:none}
+@media(hover:hover) and (pointer:fine){
+ .node:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:var(--shadow2)}
+ .node:hover::after{opacity:.05}
+}
+.node:active{transform:scale(.985);transition-duration:120ms}
+@media(max-width:600px){.node{max-width:100%}}
+.node .nm{display:block;font-weight:500;font-size:15.5px;line-height:1.35}
+.node .yr{display:block;font-size:12.5px;color:var(--ink2);direction:ltr;unicode-bidi:isolate;margin-top:2px}
+.node .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-start:6px;vertical-align:middle}
+.node.f-side{border-inline-start:3px solid var(--red)}
+.node.m-side{border-inline-start:3px solid var(--blue)}
+.node.me-node{border:2px solid var(--gold);background:linear-gradient(180deg,var(--gold2),var(--bg2));max-width:330px;box-shadow:var(--shadow)}
+.node.me-node .nm{font-size:17px;font-weight:700}
+.node.hyp{border-style:dashed}
+.hypo{margin-top:20px;border:1.5px dashed var(--line);border-radius:14px;padding:16px 14px;background:transparent}
+.hypo>h4{margin:0 0 12px;font-size:13px;font-weight:500;color:var(--ink2);text-align:center}
+.hypo .stack{gap:0}
+.hypo .node{max-width:320px}
+.couple{display:flex;flex-direction:row;align-items:stretch;justify-content:center;gap:0;width:100%;max-width:520px}
+.couple .node{flex:1 1 0;min-width:0;max-width:none}
+.couple .nm{overflow-wrap:anywhere}
+.amp{flex:none;align-self:center;width:16px;height:1px;background:var(--line)}
+
+/* a couple stays one row even on a narrow phone - stacked spouses read as
+   two generations, which is exactly the confusion this avoids */
+@media(max-width:600px){
+ .couple{max-width:100%}
+ .couple .node{padding:10px 8px}
+ .couple .nm{font-size:.92em;line-height:1.25}
+ .couple .yr{font-size:.74em}
+ .amp{width:10px}
+}
+
+/* the children and the couple they came from, above the two sides */
+.top{margin-bottom:0}
+.couple.kids .node{background:var(--bg2)}
+.stack.gap{gap:7px}
+.leg.extras{margin-top:18px}
+
+/* two different couples standing in the same generation */
+/* Two different couples in one generation. Side by side only when there is
+   real room for four names; otherwise stacked, with a gap wide enough that
+   they do not read as two generations. */
+.pairs{display:flex;flex-direction:column;gap:22px;width:100%;align-items:center}
+/* Side by side was tried and dropped: even on a wide screen four boxes in one
+   row leave about 114px a name, which is worse than two clear rows. The gap
+   above, plus the relation line under each name, keeps them one generation. */

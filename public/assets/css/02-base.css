@@ -1,0 +1,16 @@
+/* Reset, body text, links, focus ring, page width, skip link. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.75;letter-spacing:.002em;-webkit-text-size-adjust:100%;overflow-x:hidden}
+@media(max-width:600px){body{font-size:16px}}
+/* link text needs 4.5:1 on the page background; --gold is for borders and accents */
+a{color:var(--link)}
+b,strong{font-weight:700}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:3px}
+.wrap{max-width:var(--mx);margin:0 auto;padding:0 20px}
+@media(max-width:600px){.wrap{padding:0 15px}}
+button{font-family:inherit}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);top:0;inset-inline-start:0;background:var(--ink);color:var(--bg);padding:12px 18px;z-index:99}
+.skip:focus{width:auto;height:auto;overflow:visible;clip:auto}
+
+/* visually hidden, still read by screen readers */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

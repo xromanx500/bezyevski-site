@@ -1,0 +1,10 @@
+/* Documents and photographs grid. */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.gal figure{margin:0;background:var(--bg2);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform 200ms var(--eo),box-shadow 200ms var(--eo)}
+@media(hover:hover) and (pointer:fine){.gal figure:hover{transform:translateY(-3px);box-shadow:var(--shadow2)}}
+.gal button.ph{display:block;width:100%;padding:0;border:0;background:#0000;cursor:zoom-in}
+.gal img{display:block;width:100%;height:180px;object-fit:cover;background:var(--gold2);transition:transform 350ms var(--eo)}
+@media(hover:hover) and (pointer:fine){.gal figure:hover img{transform:scale(1.03)}}
+.gal button.ph:active img{transform:scale(.99);transition-duration:120ms}
+@media(max-width:600px){.gal{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.gal img{height:140px}}
+.gal figcaption{padding:10px 12px;font-size:13px;color:var(--ink2);line-height:1.5}
