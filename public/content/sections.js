@@ -11,15 +11,15 @@
 */
 window.SECTIONS = {
 intro:{he:[
-"שתי משפחות נפגשות בעמוד הזה. האחת יהודית, מאזור מוזיר שבפולסיה — מיכאלקי, קלינקוביצ'י, ז'יטקוביצ'י, קופטקביצ'י. השנייה איכרים פרבוסלבים מליטבינוביצ'י הגדולה ומדוידובקה, כמה עשרות קילומטרים משם. שתיהן חיו באותה פינה של בלארוס מאות שנים בלי להיפגש, עד שנולדו הוריי.",
+"שתי משפחות נפגשות בעמוד הזה. האחת מאזור מוזיר שבפולסיה — מיכאלקי, קלינקוביצ'י, ז'יטקוביצ'י, קופטקביצ'י. השנייה מליטבינוביצ'י הגדולה ומדוידובקה, כמה עשרות קילומטרים משם. שתיהן חיו באותה פינה של בלארוס דורות רבים בלי להיפגש, עד שנולדו הוריי.",
 "רובם כבר לא כאן, וחלקם נעלמו בלי שנשאר מהם אפילו תאריך. את מה שיש כאן אספתי ממסמכים — רשימות פינוי, גיליונות עיטורים, פנקסי כנסייה, מצבות, דפי עד ביד ושם — ולא מהזיכרון בלבד. כל שם נבדק, וכל מה שלא נמצא רשום כאן כלא נמצא.",
 "ואני עדיין מחפש. יש שמות שנעצרים באמצע, נשים ששם נעורן אבד, וקברים שלא מצאתי. אם אחד השמות כאן מוכר לכם, או ששמעתם סיפור דומה במשפחה שלכם — אני רוצה לשמוע."],
 ru:[
-"На этой странице встречаются две семьи. Одна еврейская, из Мозырского края на Полесье — Михалки, Калинковичи, Житковичи, Копаткевичи. Другая — православные крестьяне из Больших Литвиновичей и Давыдовки, в нескольких десятках километров оттуда. Обе жили в одном уголке Беларуси веками и не встречались, пока не родились мои родители.",
+"На этой странице встречаются две семьи. Одна из Мозырского края на Полесье — Михалки, Калинковичи, Житковичи, Копаткевичи. Другая из Больших Литвиновичей и Давыдовки, в нескольких десятках километров оттуда. Обе жили в одном уголке Беларуси многими поколениями и не встречались, пока не родились мои родители.",
 "Большинства из них уже нет, а от некоторых не осталось даже даты. Всё, что здесь собрано, взято из документов — эвакуационных списков, наградных листов, церковных метрических книг, надгробий, листов свидетельских показаний Яд Вашем, — а не только из памяти. Каждое имя проверено, и всё, что не нашлось, так и записано: не найдено.",
 "И я продолжаю искать. Есть линии, обрывающиеся на середине, женщины, чьи девичьи фамилии утрачены, и могилы, которые я не нашёл. Если какое-то имя здесь вам знакомо или в вашей семье рассказывали похожую историю — напишите мне."],
 en:[
-"Two families meet on this page. One Jewish, from the Mozyr area of Polesia — Mikhalki, Kalinkovichi, Zhitkovichi, Kopatkevichi. The other Orthodox peasants from Bolshiye Litvinovichi and Davidovka, a few dozen kilometres away. Both lived in the same corner of Belarus for centuries without meeting, until my parents were born.",
+"Two families meet on this page. One from the Mozyr area of Polesia — Mikhalki, Kalinkovichi, Zhitkovichi, Kopatkevichi. The other from Bolshiye Litvinovichi and Davidovka, a few dozen kilometres away. Both lived in the same corner of Belarus for many generations without meeting, until my parents were born.",
 "Most of them are gone, and of some not even a date remains. What is here was gathered from documents — evacuation lists, award sheets, church registers, gravestones, Yad Vashem testimony pages — and not from memory alone. Every name was checked, and whatever was not found is recorded here as not found.",
 "And I am still looking. There are lines that stop halfway, women whose maiden names are lost, and graves I have not found. If a name here is familiar to you, or your own family told a similar story, I would like to hear from you."]},
 story:{he:[
