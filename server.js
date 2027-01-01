@@ -4,6 +4,7 @@ const http = require('http');
 const fs   = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const os   = require('os');
 const { mailNote, mailConf } = require('./mailer');
 const stats = require('./stats');
 const { zipStore } = require('./zipper');
@@ -298,6 +299,31 @@ const server = http.createServer((req, res) => {
       }
       try { out.version = fs.readFileSync(path.join(DATA, 'version.txt'), 'utf8').trim(); } catch { }
       try { out.lastBackup = fs.readFileSync(path.join(DATA, 'last-backup.txt'), 'utf8').trim(); } catch { }
+
+      // Enough to judge how long this phone can go on holding the site.
+      const dirSize = d => {
+        let n = 0, c = 0;
+        try {
+          for (const f of fs.readdirSync(d)) {
+            try { const st = fs.statSync(path.join(d, f)); if (st.isFile()) { n += st.size; c++; } } catch { }
+          }
+        } catch { }
+        return { bytes: n, files: c };
+      };
+      out.disk = {
+        uploads: dirSize(UPLOADS),
+        public: dirSize(path.join(PUBLIC, 'assets', 'img')),
+        notes: (() => { try { return fs.statSync(path.join(DATA, 'notes.json')).size; } catch { return 0; } })(),
+        uptimeSec: Math.round(process.uptime()),
+        node: process.version,
+        kernel: os.release(),
+        totalMem: os.totalmem(),
+        freeMem: os.freemem(),
+        loadavg: os.loadavg()
+      };
+      try {
+        out.disk.df = require('child_process').execSync('df -k ' + JSON.stringify(ROOT), { timeout: 5000 }).toString().trim();
+      } catch (e) { out.disk.df = '(' + (e.code || 'failed') + ')'; }
       return json(res, 200, out, { 'Cache-Control': 'no-store' });
     }
 
