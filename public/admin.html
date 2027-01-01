@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ניהול — שורשי משפחת בזוייבסקי</title>
+<link rel="stylesheet" href="/admin.css">
+</head>
+<body><div class="wrap">
+<h1>הערות מהאתר</h1>
+<p class="sub" id="sub">שורשי משפחת בזוייבסקי</p>
+
+<div id="login" class="card" hidden>
+ <p class="prompt">הזן סיסמת ניהול:</p>
+ <div class="row">
+  <input id="pw" type="password" autocomplete="current-password">
+  <button class="p" id="go">כניסה</button>
+ </div>
+ <p class="err" id="err"></p>
+</div>
+
+<div id="stats" class="card stats" hidden>
+ <h2>מבקרים</h2>
+ <div class="tiles" id="tiles"></div>
+ <div class="chartwrap"><h3>30 הימים האחרונים</h3><div class="chart" id="chart"></div></div>
+ <div class="two">
+  <div><h3>מאיפה בעולם</h3><div id="countries" class="pills"></div></div>
+  <div><h3>איך הגיעו</h3><div id="refs" class="pills"></div></div>
+ </div>
+ <p class="note" id="statnote"></p>
+</div>
+
+<div class="toolsrow" id="toolsrow" hidden>
+ <button class="p" id="dl">הורד הכל (הערות + קבצים)</button>
+ <span class="dlnote" id="dlnote"></span>
+</div>
+
+<div id="list"></div>
+<div class="logoutrow" id="logoutrow" hidden><button id="logout">יציאה</button></div>
+</div>
+<script src="/admin.js"></script>
+</body></html>
