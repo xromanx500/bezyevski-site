@@ -47,7 +47,7 @@ story:{he:[
 
 "<b>ניקולאי גבוזד.</b> אביו של סבא ולדימיר נהרג במלחמה, ושם אביו שלו אינו ידוע — וזו נקודת העצירה של כל הענף. סרקתי את ארכיון הנפגעים כולו: אין אף ניקולאי גבוזד יליד 1885–1915 משלושת הכפרים שנפל במלחמת העולם. ההיעדר הזה הוא עצמו רמז. ייתכן שנפל במלחמת פינלנד, כמו זליק, שנה וחצי קודם.",
 
-"<b>מה שבא אחרי.</b> ארקדי וזינאידה עבדו שניהם במוזיר, באותו מוסד — המרכז לעיוורים. הם לא נישאו, ולכן אבא נושא את שם המשפחה של אמו. ארקדי נהרג במוזיר בשנת 2000, כהולך רגל במעבר חציה. ולדימיר עבד במשק כנהג טרקטור ונפטר כשרומן היה בן שמונה חודשים, בערך בינואר 1993.",
+"<b>מה שבא אחרי.</b> ארקדי וזינאידה עבדו שניהם במוזיר, באותו מוסד — המרכז לעיוורים. הם לא נישאו, ולכן אבא נושא את שם המשפחה של אמו. ארקדי נפגע במוזיר בתאונת דרכים, כהולך רגל במעבר חציה, ונפטר מהפציעות ב־12 באוגוסט 2001, בגיל 63. ולדימיר עבד במשק כנהג טרקטור ונפטר כשרומן היה בן שמונה חודשים, בערך בינואר 1993.",
 
 "<b>ובסוף, ישראל.</b> ביילה נפטרה ב־2011 בגיל תשעים ושבע וקבורה בכרמיאל. זינאידה נפטרה ב־2022 וקבורה שם לידה, ולצידה אחותה קלאודיה. טימופיי, אחיו הצעיר של ארקדי שנולד אחרי הפינוי, עלה לישראל ויש לו שתי בנות. גם אחיה ואחיותיה של זינאידה התפזרו: סשה, שהוא המקור המשפחתי המרכזי שלנו, מישה שקבור בארצות הברית, ונינה שקבורה בישראל. מה שהתחיל בכפר ליד מוזיר מפוזר היום על פני שלוש יבשות."],
 ru:[
@@ -75,7 +75,7 @@ ru:[
 
 "<b>Николай Гвоздь.</b> Отец деда Владимира погиб на войне, а его собственное отчество неизвестно — и на этом вся ветвь останавливается. Я просмотрел весь архив потерь: нет ни одного Николая Гвоздя 1885–1915 годов рождения из трёх этих деревень, погибшего в Отечественную войну. Само это отсутствие — подсказка. Возможно, он погиб на финской войне, как Зелик полутора годами раньше.",
 
-"<b>Что было потом.</b> Аркадий и Зинаида оба работали в Мозыре, в одном и том же учреждении — в центре для слепых. Они не поженились, поэтому отец носит фамилию матери. Аркадий погиб в Мозыре в 2000 году, пешеходом на переходе. Владимир работал в хозяйстве трактористом и умер, когда Роману было восемь месяцев, примерно в январе 1993 года.",
+"<b>Что было потом.</b> Аркадий и Зинаида оба работали в Мозыре, в одном и том же учреждении — в центре для слепых. Они не поженились, поэтому отец носит фамилию матери. Аркадия сбила машина в Мозыре, когда он переходил дорогу по переходу; он умер от травм 12 августа 2001 года, в возрасте 63 лет. Владимир работал в хозяйстве трактористом и умер, когда Роману было восемь месяцев, примерно в январе 1993 года.",
 
 "<b>И наконец, Израиль.</b> Бейла умерла в 2011 году в возрасте девяноста семи лет и похоронена в Кармиэле. Зинаида умерла в 2022 году и похоронена там же рядом, а возле неё — её сестра Клавдия. Тимофей, младший брат Аркадия, родившийся после эвакуации, репатриировался в Израиль, у него две дочери. Братья и сёстры Зинаиды тоже разъехались: Саша, наш главный семейный источник, Миша, похороненный в США, и Нина, похороненная в Израиле. То, что началось в деревне под Мозырем, разошлось сегодня по трём континентам."],
 en:[
@@ -103,7 +103,7 @@ en:[
 
 "<b>Nikolai Gvozd.</b> Grandfather Vladimir's father was killed in the war, and his own patronymic is unknown — and the whole branch stops there. I scanned the entire casualty archive: there is no Nikolai Gvozd born 1885–1915 from any of the three villages who fell in the Second World War. That absence is itself a clue. He may have fallen in the Finnish war, as Zelik did eighteen months earlier.",
 
-"<b>What came after.</b> Arkady and Zinaida both worked in Mozyr, at the same institution — the centre for the blind. They did not marry, which is why my father carries his mother's surname. Arkady was killed in Mozyr in the year 2000, a pedestrian on a crossing. Vladimir worked on the collective farm as a tractor driver and died when Roman was eight months old, in about January 1993.",
+"<b>What came after.</b> Arkady and Zinaida both worked in Mozyr, at the same institution — the centre for the blind. They did not marry, which is why my father carries his mother's surname. Arkady was struck by a vehicle in Mozyr while crossing the road, and died of the injuries on 12 August 2001, aged 63. Vladimir worked on the collective farm as a tractor driver and died when Roman was eight months old, in about January 1993.",
 
 "<b>And finally, Israel.</b> Beila died in 2011 at the age of ninety-seven and is buried in Karmiel. Zinaida died in 2022 and is buried there beside her, and next to her lies her sister Klaudia. Timofey, Arkady's younger brother born after the evacuation, emigrated to Israel and has two daughters. Zinaida's brothers and sisters scattered too: Sasha, our main family source, Misha, who is buried in the United States, and Nina, who is buried in Israel. What began in a village near Mozyr is spread today across three continents."]},
 unknown:{he:[
@@ -113,7 +113,7 @@ unknown:{he:[
  "<b>איפה קבורים אהרון ופייגה ז'וראבל.</b> חמישה בתי קברות נסרקו ואינם באף אחד. פייגה הייתה בחיים בקלינקוביצ'י ב־1946.",
  "<b>איפה קבור יבסיי בזוייבסקי</b>, ולמה אין לו שום רישום צבאי.",
  "<b>שנת הלידה של יוסף</b> — 1903, 1905 או 1909.",
- "<b>מה עלה בגורלו של מישה אפשטיין</b> בין 1942 ל־2000.",
+ "<b>מה עלה בגורלו של מישה אפשטיין</b>, אחיו הקטן של ארקדי, אחרי 1942.",
  "<b>מי מבין שלושת ילדיו של אהרון מהמשפחה הקודמת נסע לארצות הברית</b>, ומה שמו שם.",
  "<b>האם קו רצ'יצה הוא המשפחה שלנו.</b> הקו מתועד בארכיון מ־1765, אבל החיבור ליבסיי לא הוכח."],
 ru:[
@@ -123,7 +123,7 @@ ru:[
  "<b>Где похоронены Арон и Фейга Журавель.</b> Просмотрены пять кладбищ — их нет ни на одном. В 1946 году Фейга была жива в Калинковичах.",
  "<b>Где похоронен Евсей Безуевский</b> и почему у него нет никаких военных записей.",
  "<b>Год рождения Иосифа</b> — 1903, 1905 или 1909.",
- "<b>Что стало с Мишей Эпштейном</b> между 1942 и 2000 годами.",
+ "<b>Что стало с Мишей Эпштейном</b>, младшим братом Аркадия, после 1942 года.",
  "<b>Кто из троих детей Арона от прежней семьи уехал в США</b> и под каким именем.",
  "<b>Является ли речицкая линия нашей семьёй.</b> Линия задокументирована в архиве с 1765 года, но связь с Евсеем не доказана."],
 en:[
@@ -133,7 +133,7 @@ en:[
  "<b>Where Aron and Feiga Zhuravel are buried.</b> Five cemeteries were scanned and they are in none of them. Feiga was alive in Kalinkovichi in 1946.",
  "<b>Where Yevsey Bezuevsky is buried</b>, and why he has no military record at all.",
  "<b>Yosef's year of birth</b> — 1903, 1905 or 1909.",
- "<b>What became of Misha Epstein</b> between 1942 and 2000.",
+ "<b>What became of Misha Epstein</b>, Arkady's younger brother, after 1942.",
  "<b>Which of Aron's three children from his earlier family went to America</b>, and under what name.",
  "<b>Whether the Rechitsa line is our family.</b> The line is documented in the archive from 1765, but the link to Yevsey is unproven."]},
 

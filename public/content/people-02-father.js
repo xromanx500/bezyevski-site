@@ -1,15 +1,21 @@
 /* Father's side: Epstein, Dobrinsky, Bezuevsky, Zhuravel. */
 Object.assign(window.PEOPLE,{
-arkady:P("ארקדי (אברהם) אפשטיין","Аркадий (Абрам) Наумович Эпштейн","Arkady (Avraham) Epstein","סבא · אביו של יבגני","Дед · отец Евгения","Grandfather · Yevgeny's father",{side:"f",badge:"v",y:"1938–2000",b:[
- T("נולד ב־18 באפריל, כנראה ב־1938. שמו המקורי אברהם, והפטרונים שלו <b>נאומוביץ'</b> — כלומר אביו נקרא נחום. המשפחה גרה בז'יטקוביצ'י.",
-   "Родился 18 апреля, вероятно в 1938 году. Первоначальное имя — Абрам, отчество <b>Наумович</b>, то есть отца звали Наум. Семья жила в Житковичах.",
-   "Born 18 April, probably 1938. His original name was Avraham; his patronymic <b>Naumovich</b> shows his father was called Naum. The family lived in Zhitkovichi."),
+arkady:P("ארקדי (אברהם) אפשטיין","Аркадий (Абрам) Наумович Эпштейн","Arkady (Avraham) Epstein","סבא · אביו של יבגני","Дед · отец Евгения","Grandfather · Yevgeny's father",{side:"f",badge:"v",y:"1938–2001",b:[
+ T("נולד ב־18 באפריל <b>1938</b>. שמו המקורי אברהם, והפטרונים שלו <b>נאומוביץ'</b> — כלומר אביו נקרא נחום. המשפחה גרה בז'יטקוביצ'י.",
+   "Родился 18 апреля <b>1938 года</b>. Первоначальное имя — Абрам, отчество <b>Наумович</b>, то есть отца звали Наум. Семья жила в Житковичах.",
+   "Born 18 April <b>1938</b>. His original name was Avraham; his patronymic <b>Naumovich</b> shows his father was called Naum. The family lived in Zhitkovichi."),
+ T("שנת הלידה הייתה פתוחה עד שהגיעה תעודת הפטירה: היא אומרת שנפטר בגיל 63 ב־12 באוגוסט 2001, ועם יום הולדת ב־18 באפריל זה נותן 1938 בלבד. מתיישב עם רשימת הפינוי.",
+   "Год рождения оставался открытым, пока не нашлось свидетельство о смерти: в нём указано, что он умер в возрасте 63 лет 12 августа 2001 года, а при дне рождения 18 апреля это даёт только 1938 год. Согласуется со списком эвакуированных.",
+   "The birth year stayed open until the death certificate turned up: it records that he died aged 63 on 12 August 2001, and with a birthday of 18 April that leaves only 1938. It agrees with the evacuation list."),
  T("בזמן המלחמה פונה עם אמו ואחיו הקטן לנחאייבסקאיה שבאזור סטלינגרד. ברשימת המפונים מ־1942, שורה 1587: \"אפשטיין אברם נחמוביץ', 1938, יהודי\".",
    "Во время войны был эвакуирован с матерью и младшим братом в Нехаевскую Сталинградской области. В списке эвакуированных 1942 года, строка 1587: «Эпштейн Абрам Нехемович, 1938, еврей».",
    "During the war he was evacuated with his mother and baby brother to Nekhayevskaya in the Stalingrad region. The 1942 evacuation list, line 1587: \"Epshteyn Abram Nekhemovich, 1938, Jewish\"."),
- T("לפי אבא <b>לא שירת בצבא</b>. עבד במוזיר במוסד הקשור לעיוורים. נהרג בשנת 2000 במוזיר, כהולך רגל במעבר חציה, וקבור שם.",
-   "По словам отца, <b>в армии не служил</b>. Работал в Мозыре в учреждении для слепых. Погиб в 2000 году в Мозыре, как пешеход на переходе, там и похоронен.",
-   "According to his son he <b>never served in the army</b>. He worked in Mozyr at an institution for the blind. He was killed in 2000 in Mozyr, as a pedestrian at a crossing, and is buried there."),
+ T("לפי אבא <b>לא שירת בצבא</b>. עבד במוזיר במוסד הקשור לעיוורים. נפגע בתאונת דרכים כהולך רגל במעבר חציה, וקבור במוזיר.",
+   "По словам отца, <b>в армии не служил</b>. Работал в Мозыре в учреждении для слепых. Попал под машину, будучи пешеходом на переходе; похоронен в Мозыре.",
+   "According to his son he <b>never served in the army</b>. He worked in Mozyr at an institution for the blind. He was struck by a vehicle as a pedestrian on a crossing, and is buried in Mozyr."),
+ T("תעודת הפטירה: <b>אפשטיין אברם נחמוביץ', נפטר 12 באוגוסט 2001, בגיל 63, במוזיר</b>. סיבת המוות רשומה \"דלקת ריאות דו־צדדית פוסט־טראומטית, חבלת ריאות\" — כלומר מת מפציעות התאונה ולא במקום. רישום מס' 608, 16 באוגוסט 2001.",
+   "Свидетельство о смерти: <b>Эпштейн Абрам Нахмович, умер 12 августа 2001 года, в возрасте 63 лет, в Мозыре</b>. Причина смерти записана как «посттравматическая двусторонняя пневмония, ушиб лёгких» — то есть он умер от последствий травм, а не на месте. Запись № 608 от 16 августа 2001 года.",
+   "The death certificate: <b>Epstein Abram Nakhmovich, died 12 August 2001, aged 63, in Mozyr</b>. The cause is recorded as \"post-traumatic bilateral pneumonia, lung contusion\" - he died of the injuries rather than at the scene. Record no. 608, 16 August 2001."),
  T("מאשתו הראשונה, מריה בורבן, נולדו לו מיכאל וטטיאנה.",
    "От первой жены, Марии Бурбан, у него родились Михаил и Татьяна.",
    "From his first wife, Maria Burban, he had Mikhail and Tatiana.")],
@@ -23,9 +29,9 @@ zinaida:P("זינאידה בזוייבסקי","Зинаида Иосифовна
  T("עבדה במוזיר במרכז לעיוורים — באותו מקום שבו עבד ארקדי.",
    "Работала в Мозыре в центре для слепых — там же, где работал Аркадий.",
    "She worked in Mozyr at the centre for the blind — the same place where Arkady worked."),
- T("אחיה ואחיותיה: <b>קלאודיה (קלרה) וישלובה</b> שנפטרה ב־2022 וקבורה לידה · <b>אלכסנדר (סשה)</b>, המקור המשפחתי המרכזי שלנו · <b>מישה</b>, קבור בארצות הברית · <b>נינה</b>, קבורה בישראל.",
-   "Её братья и сёстры: <b>Клавдия (Клара) Вышлова</b>, умерла в 2022 и похоронена рядом · <b>Александр (Саша)</b>, наш главный семейный источник · <b>Миша</b>, похоронен в США · <b>Нина</b>, похоронена в Израиле.",
-   "Her siblings: <b>Klaudia (Klara) Vyshlova</b>, died 2022, buried beside her · <b>Alexander (Sasha)</b>, our main family source · <b>Misha</b>, buried in the USA · <b>Nina</b>, buried in Israel.")],
+ T("אחיה ואחיותיה: <b>קלאודיה (קלרה) וישלובה</b> שנפטרה ב־2022 וקבורה לידה · <b>אלכסנדר (סשה)</b>, ששמו היהודי איסאק, המקור המשפחתי המרכזי שלנו · <b>מישה</b>, קבור בארצות הברית · <b>נינה</b>, קבורה בישראל.",
+   "Её братья и сёстры: <b>Клавдия (Клара) Вышлова</b>, умерла в 2022 и похоронена рядом · <b>Александр (Саша)</b>, еврейское имя Исаак, наш главный семейный источник · <b>Миша</b>, похоронен в США · <b>Нина</b>, похоронена в Израиле.",
+   "Her siblings: <b>Klaudia (Klara) Vyshlova</b>, died 2022, buried beside her · <b>Alexander (Sasha)</b>, whose Jewish name is Isaak, our main family source · <b>Misha</b>, buried in the USA · <b>Nina</b>, buried in Israel.")],
  im:[["zinaida_grave",T("המצבות של זינאידה ושל אחותה קלאודיה, כרמיאל","Надгробия Зинаиды и её сестры Клавдии, Кармиэль","The gravestones of Zinaida and her sister Klaudia, Karmiel")]]}),
 
 nekhemia:P("נחמיה (נחום) אפשטיין","Нехемия (Наум) Эпштейн","Nekhemia (Naum) Epstein","סבא רבא · אביו של ארקדי","Прадед · отец Аркадия","Great-grandfather · Arkady's father",{side:"f",badge:"v",b:[
