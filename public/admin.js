@@ -104,3 +104,19 @@ $('dl').addEventListener('click',async()=>{
  b.disabled=false;
  setTimeout(()=>{n.textContent=''},8000);
 });
+
+/* ---- יומן השרת ---- */
+$('showlog').addEventListener('click',async()=>{
+ const box=$('logbox');
+ if(!box.hidden){box.hidden=true;return}
+ box.hidden=false;box.textContent='טוען…';
+ try{
+  const r=await fetch('/admin/log',{cache:'no-store'});
+  if(!r.ok)throw new Error('status '+r.status);
+  const d=await r.json();
+  box.textContent=
+   'גרסה: '+(d.version||'?')+'\n\n'+
+   '=== עדכונים וגיבויים ===\n'+(d.pull||'(ריק)')+'\n\n'+
+   '=== שומר הראש ===\n'+(d.watch||'(ריק)');
+ }catch(e){box.textContent='לא הצלחתי לטעון את היומן: '+e.message}
+});

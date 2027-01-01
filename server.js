@@ -280,6 +280,26 @@ const server = http.createServer((req, res) => {
 
     if (url === '/admin/notes') return json(res, 200, readNotes(), { 'Cache-Control': 'no-store' });
     if (url === '/admin/stats') return json(res, 200, stats.report() || {}, { 'Cache-Control': 'no-store' });
+    if (url === '/admin/log') {
+      // The tail of the updater's log, so a problem on the phone can be read
+      // from here instead of from a keyboard on the phone itself.
+      const out = {};
+      for (const [k, p] of [['pull', path.join(__dirname, 'pull.log')],
+                            ['watch', path.join(__dirname, 'logs', 'watch.log')]]) {
+        try {
+          const st = fs.statSync(p);
+          const from = Math.max(0, st.size - 20000);
+          const fd = fs.openSync(p, 'r');
+          const buf = Buffer.alloc(st.size - from);
+          fs.readSync(fd, buf, 0, buf.length, from);
+          fs.closeSync(fd);
+          out[k] = buf.toString('utf8');
+        } catch (e) { out[k] = '(' + e.code + ')'; }
+      }
+      try { out.version = fs.readFileSync(path.join(DATA, 'version.txt'), 'utf8').trim(); } catch { }
+      try { out.lastBackup = fs.readFileSync(path.join(DATA, 'last-backup.txt'), 'utf8').trim(); } catch { }
+      return json(res, 200, out, { 'Cache-Control': 'no-store' });
+    }
 
     // ---- download everything as one zip ---------------------------------
     if (url === '/admin/export') {

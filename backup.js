@@ -16,8 +16,18 @@ const UPLOADS = path.join(__dirname, 'uploads');
 const NOTES = path.join(DATA, 'notes.json');
 
 /* Gmail refuses anything much over 25 MB once base64 adds a third.
-   Past this we send the text of the notes alone and say so. */
-const MAX_ZIP = 16 * 1024 * 1024;
+   Past this we send the text of the notes alone and say so. The size is checked
+   before anything is read, so an old phone never has to hold a huge archive in
+   memory just to find out it is too big. */
+const MAX_FILES_BYTES = 12 * 1024 * 1024;
+
+const MARK = path.join(DATA, 'last-backup.json');
+
+/* Exit codes, read by pull.sh:
+     0  sent
+     1  tried and failed - worth another go soon
+     2  mail is not set up on this phone
+     3  nothing has changed since the last backup          */
 
 function readNotes() {
   try {
@@ -54,7 +64,9 @@ function notesEntries(notes) {
   return out;
 }
 
-function fileEntries(notes) {
+/* Every upload referenced by a note, as {path, name, size} - without reading
+   the contents, so the total can be judged first. */
+function listFiles(notes) {
   const out = [];
   for (const n of notes) {
     for (const f of (n.files || [])) {
@@ -62,13 +74,42 @@ function fileEntries(notes) {
       if (!base) continue;
       const p = path.join(UPLOADS, base);
       if (!p.startsWith(UPLOADS + path.sep)) continue;
-      let data;
-      try { data = fs.readFileSync(p); } catch { continue; }
+      let size;
+      try { size = fs.statSync(p).size; } catch { continue; }
       const orig = String(f.name || base).replace(/[\\/:*?"<>|]/g, '_');
-      out.push({ name: 'קבצים/' + base.slice(0, 8) + '-' + orig, data, mtime: new Date() });
+      out.push({ p, size, name: 'קבצים/' + base.slice(0, 8) + '-' + orig });
     }
   }
   return out;
+}
+
+function readFileEntries(list) {
+  const out = [];
+  for (const f of list) {
+    let data;
+    try { data = fs.readFileSync(f.p); } catch { continue; }
+    out.push({ name: f.name, data, mtime: new Date() });
+  }
+  return out;
+}
+
+/* What the data looked like when it was last backed up. If nothing has moved
+   there is no point mailing the same archive again. */
+function fingerprint(notes, files) {
+  return {
+    notes: notes.length,
+    files: files.length,
+    bytes: files.reduce((a, f) => a + f.size, 0),
+    last: notes.length ? String(notes[notes.length - 1].at || '') : ''
+  };
+}
+
+function sameAsLast(fp) {
+  try {
+    const prev = JSON.parse(fs.readFileSync(MARK, 'utf8'));
+    return prev && prev.notes === fp.notes && prev.files === fp.files &&
+           prev.bytes === fp.bytes && prev.last === fp.last;
+  } catch { return false; }
 }
 
 /* ---- the mail -------------------------------------------------------- */
@@ -102,25 +143,37 @@ function buildMail(conf, zip, filename, body) {
 /* ---- entry point ----------------------------------------------------- */
 
 async function run() {
+  const force = process.argv.includes('--force');
+
   const conf = mailConf();
-  if (!conf) { console.log('backup: mail is not set up yet - run: node setmail.js'); process.exit(0); }
+  if (!conf) { console.log('backup: mail is not set up on this phone - run: node setmail.js'); process.exit(2); }
 
   const notes = readNotes();
+  const files = listFiles(notes);
+  const fp = fingerprint(notes, files);
+
+  if (!force && sameAsLast(fp)) {
+    console.log('backup: nothing has changed since the last one - not sending');
+    process.exit(3);
+  }
+
   const stamp = new Date().toISOString().slice(0, 10);
   const base = notesEntries(notes);
-  const files = fileEntries(notes);
+  const totalFiles = fp.bytes;
+  const withFiles = totalFiles <= MAX_FILES_BYTES;
 
-  let zip = zipStore(base.concat(files));
+  const zip = withFiles ? zipStore(base.concat(readFileEntries(files))) : zipStore(base);
+
   let body =
-    'גיבוי שבועי של אתר bezyevski.com\r\n\r\n' +
+    'גיבוי אוטומטי של אתר bezyevski.com\r\n\r\n' +
     'תאריך:   ' + stamp + '\r\n' +
     'הודעות:  ' + notes.length + '\r\n' +
     'קבצים:   ' + files.length + '\r\n\r\n';
 
-  if (zip.length > MAX_ZIP) {
-    zip = zipStore(base);
+  if (!withFiles) {
     body +=
-      'הקבצים שאנשים צירפו לא נכנסו לגיבוי הזה כי הם גדולים מדי למייל.\r\n' +
+      'הקבצים שאנשים צירפו לא נכנסו לגיבוי הזה: יחד הם ' +
+      (totalFiles / 1048576).toFixed(1) + ' MB, יותר מדי למייל.\r\n' +
       'ההודעות עצמן נמצאות כאן במלואן. את הקבצים אפשר להוריד מדף הניהול:\r\n' +
       'https://bezyevski.com/admin\r\n\r\n';
   }
@@ -128,7 +181,9 @@ async function run() {
   body += 'הגיבוי נשלח מהטלפון עצמו, אוטומטית. אין צורך לענות להודעה הזו.\r\n';
 
   await smtpSend(conf, buildMail(conf, zip, 'bezyevski-' + stamp + '.zip', body), conf.to);
-  console.log('backup: sent ' + (zip.length / 1048576).toFixed(1) + ' MB to ' + conf.to);
+  try { fs.writeFileSync(MARK, JSON.stringify(fp)); } catch { }
+  console.log('backup: sent ' + (zip.length / 1048576).toFixed(2) + ' MB to ' + conf.to +
+              (withFiles ? '' : ' (messages only)'));
 }
 
 run().catch(e => { console.error('backup failed: ' + e.message); process.exit(1); });

@@ -38,19 +38,26 @@ healthy(){
 cd "$HOME_DIR" || exit 1
 mkdir -p data
 
-# ---- weekly backup ----------------------------------------------------
+# ---- backup, every other day -----------------------------------------
+# backup.js only actually mails something when the messages have changed, so
+# checking this often costs nothing when nobody has written.
+BACKUP_EVERY=172800        # 48 hours
+RETRY_IN=3600              # after a failed send, try again in an hour
+
 maybe_backup(){
-  local now last
   now=$(date +%s)
   last=$(cat "$BACKUP_STAMP" 2>/dev/null | tr -d '\r\n ')
   case "$last" in ''|*[!0-9]*) last=0 ;; esac
-  [ $((now - last)) -lt 604800 ] && return 0
-  if node "$HOME_DIR/backup.js" >> "$LOG" 2>&1; then
-    echo "$now" > "$BACKUP_STAMP"
-    log "weekly backup mailed"
-  else
-    log "weekly backup failed - will try again on the next round"
-  fi
+  [ $((now - last)) -lt "$BACKUP_EVERY" ] && return 0
+
+  node "$HOME_DIR/backup.js" >> "$LOG" 2>&1
+  case "$?" in
+    0) echo "$now" > "$BACKUP_STAMP"; log "backup mailed" ;;
+    3) echo "$now" > "$BACKUP_STAMP"; log "backup: nothing new" ;;
+    2) echo "$now" > "$BACKUP_STAMP"; log "backup: mail is not set up on this phone" ;;
+    *) echo "$((now - BACKUP_EVERY + RETRY_IN))" > "$BACKUP_STAMP"
+       log "backup failed - trying again in an hour" ;;
+  esac
 }
 
 while true; do
