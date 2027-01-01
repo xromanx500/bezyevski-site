@@ -45,7 +45,7 @@ document.addEventListener("keydown",function(e){
  }
 });
 document.addEventListener("click",function(e){
- var n=e.target.closest(".node");if(n){openCard(n.dataset.k);return}
+ var n=e.target.closest(".tn");if(n){if(n.dataset.drag)return;openCard(n.dataset.k);return}
  var ph=e.target.closest("button.ph");if(ph){openLb(ph.dataset.src,ph.dataset.alt)}
 });
 

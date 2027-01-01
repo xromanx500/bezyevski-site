@@ -1,90 +1,86 @@
 /* THE FAMILY TREE
-   Boxes inside boxes: every person carries a box holding their father and
-   mother, with the child's name written on it. One drawing for every screen -
-   it cannot run out of width the way a fanned-out tree does by the fifth
-   generation, and the nesting still reads on a 360px phone. */
+   A chart on a surface you can drag: ancestors along the top, the youngest
+   generation at the bottom, lines showing descent. Five generations do not
+   fit across a phone, so the chart is dragged rather than squeezed. */
 
-/* a readable measure: full width on a phone, a centred column on a desktop */
-#canvas{padding:2px 0;max-width:840px;margin-inline:auto}
+#canvas{padding:0}
 
-.gen{list-style:none;margin:0;padding:0}
-.pnode{margin:0 0 10px}
-.pnode:last-child{margin-bottom:0}
-
-/* ---------- the box that holds one couple ---------- */
-.pbox{
- margin:10px 0 0;
- padding:12px 12px 13px;
- border:1px solid var(--line);
- border-radius:14px;
- background:var(--gen1);
+.tree-frame{
+ position:relative;overflow:hidden;
+ height:min(74vh,660px);
+ border:1px solid var(--line);border-radius:var(--r);
+ background:var(--bg2);
+ cursor:grab;
+ /* the surface takes the drag; the browser keeps the page scroll */
+ touch-action:pan-y;
+ -webkit-tap-highlight-color:transparent;
 }
-/* each generation a shade deeper, so depth is visible without counting */
-.pbox.d2{background:var(--gen2)}
-.pbox.d3{background:var(--gen3)}
-.pbox.d4{background:var(--gen4)}
+.tree-frame.grabbing{cursor:grabbing}
+.tree-frame:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:600px){ .tree-frame{height:min(68vh,520px)} }
 
-@media(max-width:600px){ .pbox{padding:9px 8px 10px;border-radius:12px} }
+/* physical left, not inset-inline-start: the x values are already mirrored
+   for rtl in the layout code, and transform-origin is always physically
+   top-left, so an rtl-flipped anchor would scale the chart off-screen. */
+.tree-surface{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.tree-lines{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+/* invisible, but it grows with the reader's text size, which is how the
+   chart knows to measure its rows again */
+.tn-probe{position:absolute;left:0;top:0;font-size:.95rem;line-height:1.22;
+ visibility:hidden;pointer-events:none;width:1px;overflow:hidden}
+.tl{fill:none;stroke:var(--line);stroke-width:1.6}
 
-.pbox-l{
- margin:0 0 9px;
- font-size:.76rem;letter-spacing:.05em;
- color:var(--ink2);text-transform:none;
+/* ---------- controls ---------- */
+.tree-ctl{display:flex;align-items:center;gap:7px;margin:0 0 9px}
+.tc{
+ width:36px;height:36px;flex:none;
+ border:1px solid var(--line);border-radius:9px;background:var(--bg2);
+ color:var(--ink);font-size:1.05rem;line-height:1;cursor:pointer;
+ touch-action:manipulation;user-select:none;-webkit-user-select:none;
 }
-.pbox-l::after{
- content:"";display:block;height:1px;margin-top:7px;
- background:linear-gradient(to left,var(--line),transparent);
-}
+.tc:active{transform:scale(.96)}
+@media(hover:hover) and (pointer:fine){ .tc:hover{border-color:var(--gold)} }
+.tree-hint{font-size:.78rem;color:var(--ink2);margin-inline-start:4px}
 
 /* ---------- a person ---------- */
-.node{
- display:block;width:100%;text-align:start;
- padding:11px 14px;border:1px solid var(--line);border-radius:11px;
+.tn{
+ position:absolute;width:212px;
+ display:flex;flex-direction:column;justify-content:center;gap:1px;
+ padding:8px 11px;text-align:center;
+ border:1px solid var(--line);border-radius:11px;
  background:var(--bg2);color:inherit;font:inherit;cursor:pointer;
  box-shadow:var(--shadow);
- touch-action:manipulation;user-select:none;-webkit-user-select:none;
- transition:border-color .14s var(--eo),box-shadow .14s var(--eo),transform .1s var(--eo);
+ /* pan-y, not none: a finger that lands on a box must still be able to
+    scroll the page, or the chart becomes a trap on a phone. Horizontal
+    dragging still reaches the chart; vertical is covered by fit and zoom. */
+ touch-action:pan-y;user-select:none;-webkit-user-select:none;
+ transition:border-color .14s var(--eo),box-shadow .14s var(--eo);
 }
-.node .role{
- display:block;font-size:.69rem;letter-spacing:.09em;
- color:var(--gold-ink);margin-bottom:2px;font-weight:600;
-}
-.node .nm{display:block;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.node .yr{display:block;font-size:.79rem;color:var(--ink2);line-height:1.4;margin-top:3px}
+/* nothing is clamped or hidden: the row height follows the tallest box,
+   measured after the text has laid out */
+.tn-n{font-weight:700;line-height:1.22;font-size:.95rem;overflow-wrap:anywhere}
+/* a year range is read left to right in every language; without this the
+   rtl page renders 1938-2000 as 2000-1938 */
+.tn-y{font-size:.78rem;color:var(--ink2);line-height:1.3;direction:ltr;unicode-bidi:isolate}
+.tn-r{font-size:.74rem;color:var(--ink2);line-height:1.25;overflow-wrap:anywhere}
 
-.node:active{transform:scale(.99)}
 @media(hover:hover) and (pointer:fine){
- .node:hover{border-color:var(--gold);box-shadow:var(--shadow2)}
+ .tn:hover{border-color:var(--gold);box-shadow:var(--shadow2)}
 }
+.tn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 
-/* the immediate family */
 .me-node{border-color:var(--gold);background:var(--gold2)}
-/* the person the whole tree is drawn from */
-.root-node{border-width:2px;padding:14px 16px;box-shadow:var(--shadow2)}
-.root-node .nm{font-size:1.18rem}
+.tn.sib{background:transparent;box-shadow:none}
 .hyp{border-style:dashed;box-shadow:none}
 
-/* a parent not found yet: there is nothing to open */
-.node.unknown{
- border-style:dashed;cursor:default;background:transparent;box-shadow:none;
- padding:9px 14px;
-}
-.node.unknown .nm{font-weight:500;color:var(--ink2)}
-.node.unknown .role{opacity:.75}
+/* the same box standing on its own, outside the chart */
+.tn.flat{position:static;width:100%;max-width:340px;height:auto;text-align:start;padding:10px 13px}
 
-/* ---------- brothers and sisters ---------- */
-.sibs{margin:8px 0 0;padding-inline-start:14px;border-inline-start:2px solid var(--line)}
-.sibs-l{
- display:block;font-size:.72rem;color:var(--ink2);
- margin-bottom:5px;letter-spacing:.05em;
-}
-.sibs-row{display:flex;flex-direction:column;gap:6px}
-@media(min-width:820px){ .sibs-row{flex-direction:row;flex-wrap:wrap} .sibs-row .node{width:auto;flex:1 1 230px} }
-.node.small{padding:8px 12px;box-shadow:none;background:transparent}
-.node.small .nm{font-weight:600;font-size:.94rem}
-.node.small .yr{font-size:.75rem}
+.hitlist{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+@media(min-width:760px){ .hitlist{flex-direction:row;flex-wrap:wrap} .hitlist .tn.flat{width:auto;flex:1 1 280px} }
 
 /* ---------- families we have not connected ---------- */
-.hypo{margin-top:28px;padding:15px;border:1px dashed var(--line);border-radius:14px}
+.hypo{margin-top:24px;padding:15px;border:1px dashed var(--line);border-radius:var(--r)}
 .hypo h3{margin:0 0 11px;font-size:.95rem;color:var(--ink2);font-weight:600}
 .hypo-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+@media(min-width:760px){ .hypo-list{flex-direction:row;flex-wrap:wrap} .hypo-list .tn.flat{width:auto;flex:1 1 280px} }
