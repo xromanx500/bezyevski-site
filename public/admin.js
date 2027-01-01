@@ -120,3 +120,47 @@ $('showlog').addEventListener('click',async()=>{
    '=== שומר הראש ===\n'+(d.watch||'(ריק)');
  }catch(e){box.textContent='לא הצלחתי לטעון את היומן: '+e.message}
 });
+
+/* ---- גיבוי עכשיו ---- */
+$('bknow').addEventListener('click',async()=>{
+ const b=$('bknow'),n=$('dlnote');
+ b.disabled=true;n.textContent='מגבה ושולח…';
+ try{
+  const r=await fetch('/admin/backup-now',{method:'POST'});
+  const d=await r.json().catch(()=>({}));
+  n.textContent=(d.output||(r.ok?'נשלח.':'נכשל.'));
+ }catch(e){n.textContent='הגיבוי נכשל: '+e.message}
+ b.disabled=false;
+ setTimeout(()=>{n.textContent=''},12000);
+});
+
+/* ---- הגדרות דואר ---- */
+$('showmail').addEventListener('click',async()=>{
+ const box=$('mailbox');
+ if(!box.hidden){box.hidden=true;return}
+ box.hidden=false;
+ try{
+  const d=await (await fetch('/admin/mail',{cache:'no-store'})).json();
+  $('mailstate').textContent=d.set?('מוגדר כרגע: '+d.user+' → '+d.to):'עדיין לא מוגדר.';
+  if(d.user)$('m_user').value=d.user;
+  if(d.to)$('m_to').value=d.to;
+ }catch(e){$('mailstate').textContent='לא הצלחתי לקרוא את ההגדרות.'}
+});
+
+$('m_save').addEventListener('click',async()=>{
+ const b=$('m_save'),n=$('m_note');
+ const user=$('m_user').value.trim(), pass=$('m_pass').value, to=$('m_to').value.trim()||user;
+ if(!user||!pass){n.textContent='צריך כתובת וסיסמת אפליקציה.';return}
+ b.disabled=true;n.textContent='שומר ושולח בדיקה…';
+ try{
+  const r=await fetch('/admin/mail',{method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({user,pass,to})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok){ $('m_pass').value=''; n.textContent='נשמר. מייל בדיקה נשלח אל '+to+'.';
+            $('mailstate').textContent='מוגדר כרגע: '+user+' → '+to; }
+  else if(d.error==='send_failed') n.textContent='גוגל לא קיבל את זה. בדרך כלל הסיסמה שגויה. ('+(d.detail||'')+')';
+  else if(d.error==='short_pass')  n.textContent='סיסמת האפליקציה קצרה מדי.';
+  else n.textContent='לא נשמר: '+(d.error||r.status);
+ }catch(e){n.textContent='נכשל: '+e.message}
+ b.disabled=false;
+});

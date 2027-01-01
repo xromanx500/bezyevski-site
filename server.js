@@ -354,6 +354,53 @@ const server = http.createServer((req, res) => {
       }));
       return fs.createReadStream(f).pipe(res);
     }
+    // Mail settings, so an app password can be pasted from a computer instead
+    // of typed into the phone. The password itself is never sent back out.
+    if (url === '/admin/mail' && req.method === 'GET') {
+      let c = null;
+      try { c = JSON.parse(fs.readFileSync(path.join(DATA, 'mail.json'), 'utf8')); } catch { }
+      return json(res, 200, {
+        set: !!(c && c.user && c.pass && c.to),
+        user: (c && c.user) || '',
+        to: (c && c.to) || ''
+      }, { 'Cache-Control': 'no-store' });
+    }
+    if (url === '/admin/mail' && req.method === 'POST') {
+      return body(req, 4096, (e, b) => {
+        if (e) return json(res, 413, { error: 'too_large' });
+        let d; try { d = JSON.parse(b.toString()); } catch { return json(res, 400, { error: 'bad_json' }); }
+        const user = String(d.user || '').trim();
+        const pass = String(d.pass || '').replace(/\s+/g, '');
+        const to = String(d.to || '').trim() || user;
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(user)) return json(res, 400, { error: 'bad_user' });
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) return json(res, 400, { error: 'bad_to' });
+        if (pass.length < 12) return json(res, 400, { error: 'short_pass' });
+        const conf = { user, pass, to, host: 'smtp.gmail.com', port: 465 };
+        const mailer = require('./mailer');
+        const note = {
+          id: 'settings-test', at: new Date().toISOString(), name: 'בדיקה',
+          contact: '', lang: 'he', files: [],
+          message: 'הגדרות הדואר נשמרו מדף הניהול. אם קיבלת את זה, הן עובדות.'
+        };
+        mailer.smtpSend(conf, mailer.buildMessage(conf, note, UPLOADS), conf.to)
+          .then(() => {
+            fs.writeFileSync(path.join(DATA, 'mail.json'), JSON.stringify(conf, null, 1), { mode: 0o600 });
+            console.log('[mail] settings saved from the admin page');   // never logs the password
+            json(res, 200, { ok: true });
+          })
+          .catch(err => json(res, 400, { error: 'send_failed', detail: String(err.message || err).slice(0, 200) }));
+      });
+    }
+    // Run the backup now instead of waiting for its turn.
+    if (url === '/admin/backup-now' && req.method === 'POST') {
+      const { execFile } = require('child_process');
+      return execFile(process.execPath, [path.join(__dirname, 'backup.js'), '--force'],
+        { timeout: 180000, maxBuffer: 1 << 20 },
+        (err, out, errOut) => {
+          const text = String(out || '').trim() || String(errOut || '').trim();
+          json(res, err ? 500 : 200, { ok: !err, output: text.slice(0, 500) });
+        });
+    }
     if (req.method === 'POST' && url === '/admin/read') {
       return body(req, 2048, (e, b) => {
         let d; try { d = JSON.parse(b.toString()); } catch { return json(res, 400, {}); }

@@ -32,9 +32,22 @@
 
 <div class="toolsrow" id="toolsrow" hidden>
  <button class="p" id="dl">הורד הכל (הערות + קבצים)</button>
+ <button id="bknow">גבה עכשיו למייל</button>
+ <button id="showmail">הגדרות דואר</button>
  <button id="showlog">יומן השרת</button>
  <span class="dlnote" id="dlnote"></span>
 </div>
+
+<div id="mailbox" class="panel" hidden>
+ <h3>הגדרות דואר</h3>
+ <p class="note" id="mailstate"></p>
+ <label>כתובת הגימייל ששולחת<input id="m_user" type="email" autocomplete="off"></label>
+ <label>סיסמת אפליקציה (16 תווים, רווחים בסדר)<input id="m_pass" type="password" autocomplete="new-password"></label>
+ <label>לאן לשלוח<input id="m_to" type="email" autocomplete="off"></label>
+ <button class="p" id="m_save">שמור ושלח בדיקה</button>
+ <span class="dlnote" id="m_note"></span>
+</div>
+
 <pre id="logbox" hidden></pre>
 
 <div id="list"></div>
