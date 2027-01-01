@@ -4,4 +4,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://bezyevski.com/sitemap.xml
+Sitemap: https://bezyevski.com/sitemap.txt
